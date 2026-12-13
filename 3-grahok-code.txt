@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>গ্রাহকের ড্যাশবোর্ড ডেমো | অ্যাডভোকেট ডায়েরি</title>
+<meta name="claude:search" content="অ্যাডভোকেট ডায়েরির গ্রাহক (আইনজীবী) দিকের ড্যাশবোর্ড ডেমো। আজ ও আগামীকালের মামলার তালিকা, তারিখ বসানো বাকি মামলা, ফি ও বকেয়ার সারাংশ এবং মামলা খোঁজার সার্চ আছে। পাশে মেনুসহ অ্যাডমিন প্যানেলের মতো দেখতে।">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f1f4f8;--sf:#fff;--ink:#14213d;--mu:#51607a;--ln:#d9e0ea;--br:#14213d;--onbr:#fff;--ac:#0f766e;--al:#c62828;--albg:#fdecec;--okbg:#e3f4f1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1523;--sf:#161f33;--ink:#e8edf6;--mu:#a3b0c7;--ln:#2a3652;--br:#0a101c;--onbr:#e8edf6;--ac:#4fd1c5;--al:#ff8a80;--albg:#3a1d22;--okbg:#14332f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1523;--sf:#161f33;--ink:#e8edf6;--mu:#a3b0c7;--ln:#2a3652;--br:#0a101c;--onbr:#e8edf6;--ac:#4fd1c5;--al:#ff8a80;--albg:#3a1d22;--okbg:#14332f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:16px;line-height:1.6}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+aside{background:var(--br);color:var(--onbr);padding:20px 14px}
+aside .lg{font-weight:700;font-size:20px;padding:0 8px}aside .lg small{display:block;font-weight:400;font-size:12px;opacity:.7}
+aside nav{margin-top:22px;display:flex;flex-direction:column;gap:2px}
+aside a{color:inherit;text-decoration:none;padding:9px 10px;border-radius:6px;opacity:.85}
+aside a.on,aside a:hover,aside a:focus-visible{background:rgba(255,255,255,.12);opacity:1}
+aside .u{margin-top:28px;padding:10px;font-size:14px;opacity:.8;border-top:1px solid rgba(255,255,255,.2)}
+main{padding:22px 24px;min-width:0}
+.top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.top h1{margin:0;font-size:24px}.top p{margin:0;color:var(--mu);font-size:14px}
+input[type=search]{font:inherit;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:8px 12px;min-width:240px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.sum div{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:12px 14px}
+.sum b{display:block;font-size:26px;line-height:1.2}.sum span{color:var(--mu);font-size:14px}
+.sum .r b{color:var(--al)}
+.g{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.pn{background:var(--sf);border:1px solid var(--ln);border-radius:8px;overflow:hidden;margin-bottom:16px}
+.pn h2{margin:0;font-size:17px;padding:12px 16px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;gap:8px}
+.pn h2 span{font-weight:400;color:var(--mu);font-size:14px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--ln)}
+.it:last-child{border-bottom:0}.it b{display:block}.it small{color:var(--mu);font-size:14px}
+.tm{color:var(--ac);font-weight:600;white-space:nowrap}
+.it.late{background:var(--albg)}
+.call{background:var(--ac);color:var(--sf);text-decoration:none;border-radius:6px;padding:5px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.act{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.act input{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--ln);border-radius:6px;background:var(--sf);color:var(--ink)}
+.act button{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:6px;padding:5px 12px;background:var(--al);color:#fff;cursor:pointer}
+.empty{padding:18px 16px;color:var(--mu)}
+.bar{height:10px;background:var(--ln);border-radius:5px;overflow:hidden;margin:6px 16px 4px}.bar i{display:block;height:100%;background:var(--ac)}
+.fee{padding:12px 0}.fee p{margin:0 16px;display:flex;justify-content:space-between;font-size:15px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:12px 14px;text-align:center;font-size:14px}
+.cal span{padding:5px 0;border-radius:6px}.cal .h{color:var(--mu);font-size:13px}.cal .d{background:var(--okbg);font-weight:600}.cal .t{background:var(--br);color:var(--onbr)}
+.add{padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
+.add label{display:block;font-size:14px;color:var(--mu);margin-bottom:3px}
+.add input,.add select{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:7px 10px}
+.add button{font:inherit;font-weight:600;border:0;border-radius:6px;padding:9px 16px;background:var(--ac);color:var(--sf);cursor:pointer}
+.add{grid-template-columns:1fr 1fr!important}.add .chk{display:flex;gap:8px;align-items:center}.add .chk input{width:auto}@media (max-width:560px){.add{grid-template-columns:1fr!important}}.add .full{grid-column:1/-1}.add .full button{width:100%}
+.add .bad{border-color:var(--al);background:var(--albg)}
+#msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--br);color:var(--onbr);padding:10px 18px;border-radius:8px;display:none;z-index:5}
+@media (max-width:860px){.app{grid-template-columns:1fr}aside{padding:12px}aside nav{flex-direction:row;overflow-x:auto;margin-top:10px}aside .u{display:none}aside a{white-space:nowrap}.g{grid-template-columns:1fr}.sum{grid-template-columns:1fr 1fr}main{padding:16px 14px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+<div class="lg">অ্যাডভোকেট ডায়েরি<small>advdiarybd.com</small></div>
+<nav><a class="on" href="#">ড্যাশবোর্ড</a><a href="#">মামলা</a><a href="#">মক্কেল</a><a href="#">ক্যালেন্ডার</a><a href="#">ফি ও বকেয়া</a><a href="#">SMS</a><a href="#">সেটিংস</a></nav>
+<div class="u">অ্যাডভোকেট (নমুনা)<br>স্ট্যান্ডার্ড প্যাকেজ</div>
+</aside>
+<main>
+<div class="top"><div><h1>ড্যাশবোর্ড</h1><p>নমুনা তথ্য দিয়ে সাজানো ডেমো</p></div>
+<input type="search" id="q" placeholder="মামলা, বাদী বা বিবাদী খুঁজুন" aria-label="মামলা, বাদী বা বিবাদী খুঁজুন"></div>
+
+<div class="pn"><h2>নতুন মামলা যোগ করুন</h2>
+<div class="add">
+<div><label for="ty">মামলার ধরন</label><select id="ty" onchange="tyChange()"><option>দেওয়ানী মামলা</option><option>ফৌজদারি মামলা</option><option>পারিবারিক মামলা</option><option>জমি সংক্রান্ত মামলা</option><option>চেক ডিজঅনার মামলা</option><option>আপিল</option><option value="other">অন্যটি (হাতে লিখব)</option></select></div>
+<div id="oth" style="display:none"><label for="ot">মামলার নাম লিখুন</label><input id="ot"></div>
+<div><label for="nm">মামলা নম্বর *</label><input id="nm" placeholder="যেমন: ১০/২০২৬"></div>
+<div><label for="en">এন্ট্রির তারিখ</label><input id="en" type="date"></div>
+<div><label for="ct">আদালত *</label><select id="ct"><option value="">আদালত বেছে নিন</option><optgroup label="দেওয়ানী আদালত"><option>জেলা জজ আদালত</option><option>অতিরিক্ত জেলা জজ আদালত</option><option>যুগ্ম জেলা জজ আদালত</option><option>সিনিয়র সহকারী জজ আদালত</option><option>সহকারী জজ আদালত</option><option>পারিবারিক আদালত</option><option>অর্থঋণ আদালত</option></optgroup><optgroup label="ফৌজদারি আদালত"><option>দায়রা জজ আদালত</option><option>অতিরিক্ত দায়রা জজ আদালত</option><option>যুগ্ম দায়রা জজ আদালত</option><option>মহানগর দায়রা জজ আদালত</option><option>চিফ জুডিসিয়াল ম্যাজিস্ট্রেট আদালত</option><option>অতিরিক্ত চিফ জুডিসিয়াল ম্যাজিস্ট্রেট আদালত</option><option>সিনিয়র জুডিসিয়াল ম্যাজিস্ট্রেট আদালত</option><option>জুডিসিয়াল ম্যাজিস্ট্রেট আদালত</option><option>চিফ মেট্রোপলিটন ম্যাজিস্ট্রেট আদালত</option><option>মেট্রোপলিটন ম্যাজিস্ট্রেট আদালত</option><option>জেলা ম্যাজিস্ট্রেট আদালত</option><option>অতিরিক্ত জেলা ম্যাজিস্ট্রেট আদালত</option></optgroup><optgroup label="ট্রাইব্যুনাল ও বিশেষ আদালত"><option>নারী ও শিশু নির্যাতন দমন ট্রাইব্যুনাল</option><option>শিশু আদালত</option><option>বিশেষ জজ আদালত</option><option>বিশেষ ট্রাইব্যুনাল</option><option>দ্রুত বিচার ট্রাইব্যুনাল</option><option>সাইবার ট্রাইব্যুনাল</option><option>ল্যান্ড সার্ভে ট্রাইব্যুনাল</option><option>শ্রম আদালত</option><option>প্রশাসনিক ট্রাইব্যুনাল</option></optgroup><optgroup label="সুপ্রিম কোর্ট"><option>হাইকোর্ট বিভাগ</option><option>আপিল বিভাগ</option></optgroup><option value="other">অন্যটি (হাতে লিখব)</option></select><input id="ct2" placeholder="আদালতের নাম লিখুন" aria-label="আদালতের নাম" style="display:none;margin-top:6px"></div>
+<div><label for="bd">বাদীর নাম *</label><input id="bd" ></div>
+<div><label for="bb">বিবাদী/আসামির নাম *</label><input id="bb" ></div>
+<div><label for="wk">পরবর্তী কার্যক্রম</label><input id="wk" list="wl" placeholder="বেছে নিন বা লিখুন"></div>
+<datalist id="wl"><option value="হাজিরা"><option value="জবাব দাখিল"><option value="সাক্ষ্য গ্রহণ"><option value="জেরা"><option value="যুক্তিতর্ক"><option value="আদেশ"><option value="রায়"><option value="জামিন শুনানি"></datalist>
+<div><label for="nd">পরবর্তী ধার্য তারিখ *</label><input id="nd" type="date"></div>
+<div><label for="ph">মোবাইল নম্বর *</label><input id="ph" type="tel" placeholder="01XXXXXXXXX"></div>
+<div><label for="wa">হোয়াটসঅ্যাপ নম্বর (যদি থাকে)</label><input id="wa" type="tel"></div>
+<div><label for="em">ইমেইল (যদি থাকে)</label><input id="em" type="email"></div>
+<label class="full chk"><input type="checkbox" id="same"> মোবাইল নম্বরটিতেই হোয়াটসঅ্যাপ আছে</label>
+<div class="full"><button onclick="addCase()">মামলা যোগ করুন</button></div>
+</div></div>
+<div class="sum" id="sum"></div>
+
+<div class="g">
+<div>
+<div class="pn"><h2>আজকের তালিকা <span id="c1"></span></h2><div id="today"></div></div>
+<div class="pn"><h2>আগামীকালের তালিকা <span id="c2"></span></h2><div id="tom"></div></div>
+</div>
+<div>
+<div class="pn"><h2>তারিখ বসানো বাকি <span id="c3"></span></h2><div id="late"></div></div>
+<div class="pn"><h2>ফি ও বকেয়া <span>এই মাস</span></h2>
+<div class="fee"><p><span>ধার্য ফি</span><b>৮৫,০০০ টাকা</b></p><div class="bar"><i style="width:62%"></i></div><p><span>আদায় ৫২,৭০০</span><span>বকেয়া ৩২,৩০০</span></p></div></div>
+<div class="pn"><h2>ডিসেম্বর ২০২৬</h2><div class="cal" id="cal"></div></div>
+</div>
+</div>
+</main>
+</div>
+<div id="msg" role="status"></div>
+<script>
+var cases=[
+{n:'দেওয়ানী মামলা ১২৩/২৪',c:'রহিম উদ্দিন',v:'জব্বার আলী',p:'01700000001',w:'today'},
+{n:'ফৌজদারি মামলা ৪৫/২৩',c:'সালমা বেগম',v:'মিজানুর রহমান',p:'01700000002',w:'today'},
+{n:'দেওয়ানী আপিল ৭/২৪',c:'করিম মিয়া',v:'হারুন শেখ',p:'01700000003',w:'late'},
+{n:'জমি সংক্রান্ত মামলা ৮৮/২২',c:'আবদুল হামিদ',v:'সোবহান মণ্ডল',p:'01700000004',w:'tom'},
+{n:'পারিবারিক মামলা ১৯/২৪',c:'নাসরিন আক্তার',v:'ফারুক হোসেন',p:'01700000005',w:'tom'},
+{n:'চেক ডিজঅনার মামলা ৩৩/২৪',c:'শফিকুল ইসলাম',v:'রনি আহমেদ',p:'01700000006',w:'late'}
+];
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})}
+function row(x,i){
+ var h='<div class="it'+(x.w==='late'?' late':'')+'"><div><b>'+x.n+'</b><small>'+(x.ct?x.ct+' · ':'')+x.c+' বনাম '+x.v+(x.wk?' · কার্যক্রম: '+x.wk:'')+(x.d?' · পরবর্তী তারিখ: '+bn(x.d.split('-').reverse().join('/')):'')+'</small></div>';
+ if(x.w==='late'){h+='<div class="act"><input type="date" id="d'+i+'" aria-label="পরের তারিখ"><button onclick="setD('+i+')">তারিখ বসান</button></div>'}
+ else{h+='<div class="act"><a class="call" href="tel:'+x.p+'">কল</a></div>'}
+ return h+'</div>'}
+function draw(){
+ var q=document.getElementById('q').value.trim();
+ var lists={today:'',tom:'',late:''},cnt={today:0,tom:0,late:0};
+ cases.forEach(function(x,i){
+  if(q&&(x.n+x.c+x.v+(x.ct||'')).indexOf(q)<0)return;
+  if(lists[x.w]!==undefined){lists[x.w]+=row(x,i);cnt[x.w]++}
+ });
+ var e='<div class="empty">কোনো মামলা নেই</div>';
+ document.getElementById('today').innerHTML=lists.today||e;
+ document.getElementById('tom').innerHTML=lists.tom||e;
+ document.getElementById('late').innerHTML=lists.late||'<div class="empty">সব মামলার তারিখ বসানো আছে</div>';
+ document.getElementById('c1').textContent=bn(cnt.today)+'টি';
+ document.getElementById('c2').textContent=bn(cnt.tom)+'টি';
+ document.getElementById('c3').textContent=bn(cnt.late)+'টি';
+ var a=cases.filter(function(x){return x.w==='today'}).length,b=cases.filter(function(x){return x.w==='tom'}).length,l=cases.filter(function(x){return x.w==='late'}).length;
+ document.getElementById('sum').innerHTML='<div><b>'+bn(a)+'</b><span>আজ মামলা</span></div><div><b>'+bn(b)+'</b><span>আগামীকাল</span></div><div class="r"><b>'+bn(l)+'</b><span>তারিখ বাকি</span></div><div><b>৩২,৩০০</b><span>বকেয়া (টাকা)</span></div>';
+}
+function setD(i){
+ var v=document.getElementById('d'+i).value,m=document.getElementById('msg');
+ if(!v){m.textContent='আগে তারিখ বেছে নিন';m.style.display='block';setTimeout(function(){m.style.display='none'},2200);return}
+ var p=v.split('-');cases[i].w='set';cases[i].d=v;draw();
+ m.textContent='পরের তারিখ বসানো হয়েছে: '+bn(p[2]+'/'+p[1]+'/'+p[0]);m.style.display='block';setTimeout(function(){m.style.display='none'},2600);
+}
+function showMsg(t){var m=document.getElementById('msg');m.textContent=t;m.style.display='block';setTimeout(function(){m.style.display='none'},2400)}
+function tyChange(){
+ document.getElementById('oth').style.display=document.getElementById('ty').value==='other'?'block':'none';
+}
+function addCase(){
+ var ty=document.getElementById('ty').value;
+ if(ty==='other'){ty=document.getElementById('ot').value.trim()}
+ var no=document.getElementById('nm').value.trim();
+ var nd=document.getElementById('nd').value;
+ var n=ty+' '+bn(no);
+ var c=document.getElementById('bd').value.trim(),v=document.getElementById('bb').value.trim(),wk=document.getElementById('wk').value.trim();
+ var p=document.getElementById('ph').value.trim();
+ var w='late';
+ var ct=document.getElementById('ct').value;
+ if(ct==='other'){ct=document.getElementById('ct2').value.trim()}
+ if(nd){var d0=new Date();var f=function(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};var t0=f(d0);d0.setDate(d0.getDate()+1);var t1=f(d0);w=nd<t0?'late':(nd===t0?'today':(nd===t1?'tom':'later'))}
+ var miss=['nm','ct','bd','bb','nd','ph'].concat(document.getElementById('ty').value==='other'?['ot']:[],document.getElementById('ct').value==='other'?['ct2']:[]).filter(function(i){var e=document.getElementById(i),bad=!e.value.trim();e.classList.toggle('bad',bad);return bad});
+ if(miss.length){showMsg('তারকা (*) ও লাল ঘরগুলো পূরণ করুন');document.getElementById(miss[0]).focus();return}
+ if(!/^01[3-9]\d{8}$/.test(p.replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d)}))){document.getElementById('ph').classList.add('bad');showMsg('সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন');return}
+ var x={n:n,c:c,v:v,wk:wk,ct:ct,p:p,w:w,d:nd,en:document.getElementById('en').value,wa:document.getElementById('same').checked?p:document.getElementById('wa').value.trim(),em:document.getElementById('em').value.trim()};
+ cases.push(x);
+ draw();
+ document.getElementById('nm').value='';
+ document.getElementById('ct').value='';
+ document.getElementById('ct2').value='';document.getElementById('ct2').style.display='none';
+ ['bd','bb','wk','wa','em'].forEach(function(i){document.getElementById(i).value=''});
+ document.getElementById('same').checked=false;
+ today();
+ document.getElementById('ph').value='';
+ document.getElementById('nd').value='';
+ document.getElementById('ot').value='';
+ showMsg(w==='later'?'মামলা সংরক্ষিত হয়েছে (তারিখ আজ বা কাল নয়): '+n:'মামলা যোগ হয়েছে: '+n);
+}
+function today(){var d=new Date();document.getElementById('en').value=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+today();
+document.getElementById('ct').addEventListener('change',function(){document.getElementById('ct2').style.display=this.value==='other'?'block':'none'});
+document.getElementById('q').addEventListener('input',draw);
+document.querySelector('.add').addEventListener('input',function(e){e.target.classList.remove('bad')});
+(function(){
+ var days=['রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র','শনি'],h='',mark={11:1,14:1,15:1,17:1,21:1,24:1};
+ days.forEach(function(d){h+='<span class="h">'+d+'</span>'});
+ for(var i=0;i<2;i++)h+='<span></span>';
+ for(var d=1;d<=31;d++){h+='<span class="'+(d===11?'t':mark[d]?'d':'')+'">'+bn(d)+'</span>'}
+ document.getElementById('cal').innerHTML=h;
+})();
+draw();
+</script>
+</body>
+</html>

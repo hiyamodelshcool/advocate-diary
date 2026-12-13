@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>ফ্রি অ্যাকাউন্ট খুলুন | অ্যাডভোকেট ডায়েরি</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:16px;line-height:1.6;color:#14213d;background:linear-gradient(160deg,#070b2e,#141a52);padding:24px 14px}
+.box{max-width:640px;margin:0 auto;background:#fff;border-radius:22px;padding:28px}
+.home{display:block;max-width:640px;margin:0 auto 14px;color:#fff;text-decoration:none;font-weight:700}
+h1{margin:0;font-size:26px;line-height:1.3}
+.sub{margin:4px 0 8px;color:#56627a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+label{display:block;font-weight:600;margin:14px 0 5px}
+input,select{width:100%;font:inherit;color:inherit;background:#f5f6fa;border:1px solid #dfe3ec;border-radius:10px;padding:10px 12px}
+.bad{border-color:#c62828;background:#fdecec}
+.err{color:#c62828;font-size:14px;margin:12px 0 0;min-height:1em}
+button,.btn{display:block;width:100%;margin-top:14px;border:0;border-radius:999px;padding:12px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,#d23fc4,#5b5bf0);cursor:pointer;text-align:center;text-decoration:none}
+.note{font-size:14px;color:#56627a;margin:12px 0 0;text-align:center}
+fieldset{border:1px solid #dfe3ec;border-radius:14px;margin:18px 0 0;padding:4px 14px 14px;min-width:0}legend{font-weight:700;padding:0 6px}
+#add{background:#fff;color:#5b5bf0;border:1.5px solid #5b5bf0}
+#done{display:none;text-align:center}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f5f6fa;border-radius:999px;padding:5px;margin-bottom:20px}
+.tabs button{margin:0;background:none;color:#56627a;padding:9px 6px}
+.tabs button.on{background:linear-gradient(135deg,#d23fc4,#5b5bf0);color:#fff}
+[hidden]{display:none!important}
+@media (max-width:560px){.two{grid-template-columns:1fr}.box{padding:20px}}
+</style>
+</head>
+<body>
+<a class="home" href="advdiarybd.html">← অ্যাডভোকেট ডায়েরি</a>
+<div class="box">
+<div class="tabs"><button type="button" id="tl">লগইন</button><button type="button" id="tr">ফ্রি রেজিস্ট্রেশন</button></div>
+<form id="lf" hidden>
+<h1>লগইন করুন</h1>
+<p class="sub">আপনার মোবাইল নম্বর ও পাসওয়ার্ড দিন।</p>
+<label for="lm">মোবাইল নম্বর</label><input id="lm" type="tel" autocomplete="username" required>
+<label for="lp">পাসওয়ার্ড</label><input id="lp" type="password" autocomplete="current-password" required>
+<button type="submit">লগইন</button>
+<p class="note" id="nt" role="status" hidden>লগইন ব্যবস্থা এখনো চালু হয়নি। ডেমো পেজে তথ্য কোথাও জমা হয় না।</p>
+</form>
+<div id="rg">
+<div id="ch" style="display:none">
+<h1>আগে প্যাকেজ বেছে নিন</h1>
+<button type="button" data-p="basic">বেসিক: ১ জন (৩০০ টাকা/মাস)</button>
+<button type="button" data-p="standard">স্ট্যান্ডার্ড: ২ জন (৫০০ টাকা/মাস)</button>
+<button type="button" data-p="chamber">চেম্বার: ৫ জন (৭০০ টাকা/মাস)</button>
+<p class="note">প্রথম ১ মাস সব প্যাকেজ ফ্রি।</p>
+</div>
+<form id="f" novalidate>
+<h1>ফ্রি অ্যাকাউন্ট খুলুন</h1>
+<p class="sub">প্রথম ১ মাস সম্পূর্ণ ফ্রি। এখন কোনো টাকা লাগবে না।</p>
+<div class="two">
+<div><label for="nm">আপনার নাম *</label><input id="nm" autocomplete="name"></div>
+<div><label for="mo">মোবাইল *</label><input id="mo" type="tel" placeholder="01XXXXXXXXX" autocomplete="tel"></div>
+<div><label for="wa">হোয়াটসঅ্যাপ নম্বর (যদি থাকে)</label><input id="wa" type="tel" placeholder="01XXXXXXXXX"></div>
+<div><label for="em">ইমেইল (যদি থাকে)</label><input id="em" type="email" autocomplete="email"></div>
+<div><label for="ds">জেলা *</label><input id="ds"></div>
+<div><label for="ct">আদালত *</label><input id="ct" placeholder="যেমন: জেলা জজ আদালত"></div>
+<div><label for="pw">পাসওয়ার্ড * (কমপক্ষে ৬ অক্ষর)</label><input id="pw" type="password" autocomplete="new-password"></div>
+<div><label for="pw2">পাসওয়ার্ড আবার *</label><input id="pw2" type="password" autocomplete="new-password"></div>
+</div>
+<fieldset id="mu">
+<legend>মুহুরির তথ্য (যদি থাকে)</legend>
+<div class="two">
+<div><label for="mn">মুহুরির নাম</label><input id="mn"></div>
+<div><label for="mm">মোবাইল নম্বর</label><input id="mm" type="tel" placeholder="01XXXXXXXXX"></div>
+<div><label for="mw">হোয়াটসঅ্যাপ নম্বর</label><input id="mw" type="tel" placeholder="01XXXXXXXXX"></div>
+<div><label for="me">ইমেইল (যদি থাকে)</label><input id="me" type="email"></div>
+</div>
+</fieldset>
+<div id="more"></div>
+<button type="button" id="add">+ আরও একজন সদস্য যোগ করুন</button>
+<p class="note">আগামীকালের তালিকা এই নম্বর ও ইমেইলে যাবে (প্যাকেজ অনুযায়ী)।</p>
+<p class="err" id="err" role="alert"></p>
+<button type="submit">অ্যাকাউন্ট খুলুন</button>
+<p class="note">ডেমো পেজ: তথ্য কোথাও জমা হয় না। আসল পাসওয়ার্ড দেবেন না।</p>
+</form>
+<div id="done">
+<h1>ফ্রি ট্রায়াল শুরু হয়েছে (ডেমো)</h1>
+<p id="info"></p>
+<a class="btn" href="#login">লগইন করুন</a>
+<p class="note">ট্রায়াল শেষে বিকাশ বা নগদে টাকা পাঠিয়ে TrxID দিলে মালিক নিশ্চিত করবেন।</p>
+</div>
+</div>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function en(s){return s.replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d)})}
+$('f').addEventListener('input',function(e){e.target.classList.remove('bad');$('err').textContent=''});
+var pk=new URLSearchParams(location.search).get('p'),N={basic:1,standard:2,chamber:5},extra=0;
+function start(k){
+ pk=k;$('ch').style.display='none';$('f').style.display='';
+ $('mu').disabled=N[k]<2;$('mu').style.display=N[k]<2?'none':'';
+ $('add').style.display=N[k]>2?'':'none';
+}
+if(N.hasOwnProperty(pk))start(pk);else{$('f').style.display='none';$('ch').style.display='block'}
+[].forEach.call(document.querySelectorAll('[data-p]'),function(b){b.onclick=function(){start(b.getAttribute('data-p'))}});
+$('add').onclick=function(){
+ extra++;var i=extra;
+ var d=document.createElement('fieldset');
+ d.innerHTML='<legend>আরও একজন সদস্য</legend><div class="two">'+
+ [['n','নাম','text'],['m','মোবাইল নম্বর','tel'],['w','হোয়াটসঅ্যাপ নম্বর (যদি থাকে)','tel'],['e','ইমেইল (যদি থাকে)','email']].map(function(x){var id='x'+i+x[0];return '<div><label for="'+id+'">'+x[1]+'</label><input id="'+id+'" type="'+x[2]+'"></div>'}).join('')+'</div>';
+ $('more').appendChild(d);
+ if(extra>=N[pk]-2)$('add').style.display='none';
+};
+$('f').addEventListener('submit',function(e){
+ e.preventDefault();
+ var bad=[];
+ ['nm','mo','wa','mn','mm','mw','me','em','ds','ct','pw','pw2'].forEach(function(i){$(i).classList.remove('bad')});
+ ['nm','ds','ct'].forEach(function(i){if(!$(i).value.trim())bad.push([i,'তারকা (*) দেওয়া ঘরগুলো পূরণ করুন'])});
+ if(!/^01[3-9]\d{8}$/.test(en($('mo').value.trim())))bad.push(['mo','সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন']);
+ if($('em').value.trim()&&!/^\S+@\S+\.\S+$/.test($('em').value.trim()))bad.push(['em','সঠিক ইমেইল দিন']);
+ var num=function(i){return /^01[3-9]\d{8}$/.test(en($(i).value.trim()))},val=function(i){return $(i).value.trim()};
+ if(val('wa')&&!num('wa'))bad.push(['wa','সঠিক হোয়াটসঅ্যাপ নম্বর দিন']);
+ if(!$('mu').disabled&&(val('mn')||val('mm')||val('mw')||val('me'))){
+  if(!num('mm'))bad.push(['mm','মুহুরির সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন']);
+  if(val('mw')&&!num('mw'))bad.push(['mw','মুহুরির সঠিক হোয়াটসঅ্যাপ নম্বর দিন']);
+  if(val('me')&&!/^\S+@\S+\.\S+$/.test(val('me')))bad.push(['me','মুহুরির সঠিক ইমেইল দিন']);
+ }
+ for(var k=1;k<=extra;k++){var x='x'+k;$(x+'m').classList.remove('bad');$(x+'w').classList.remove('bad');$(x+'e').classList.remove('bad');
+  if(val(x+'n')||val(x+'m')||val(x+'w')||val(x+'e')){
+   if(!num(x+'m'))bad.push([x+'m','সদস্যের সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন']);
+   if(val(x+'w')&&!num(x+'w'))bad.push([x+'w','সদস্যের সঠিক হোয়াটসঅ্যাপ নম্বর দিন']);
+   if(val(x+'e')&&!/^\S+@\S+\.\S+$/.test(val(x+'e')))bad.push([x+'e','সদস্যের সঠিক ইমেইল দিন']);
+  }
+ }
+ if($('pw').value.length<6)bad.push(['pw','পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন']);
+ else if($('pw').value!==$('pw2').value)bad.push(['pw2','দুটি পাসওয়ার্ড মেলেনি']);
+ bad.forEach(function(b){$(b[0]).classList.add('bad')});
+ $('err').textContent=bad.length?bad[0][1]:'';
+ if(bad.length){$(bad[0][0]).focus();return}
+ $('info').textContent=$('nm').value.trim()+', আপনার ১ মাসের ফ্রি ব্যবহার শুরু হলো।';
+ $('f').style.display='none';$('done').style.display='block';
+});
+function tab(l){$('lf').hidden=!l;$('rg').hidden=l;$('tl').className=l?'on':'';$('tr').className=l?'':'on'}
+$('tl').onclick=function(){location.hash='login';tab(true)};
+$('tr').onclick=function(){history.replaceState(null,'',location.pathname+location.search);tab(false)};
+window.addEventListener('hashchange',function(){tab(location.hash==='#login')});
+$('lf').addEventListener('submit',function(e){e.preventDefault();$('nt').hidden=false});
+tab(location.hash==='#login');
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>আমার ড্যাশবোর্ড | অ্যাডভোকেট ডায়েরি</title>
+<meta name="claude:search" content="অ্যাডভোকেট ডায়েরি সেবার মালিকের নিজস্ব অ্যাডমিন ড্যাশবোর্ডের ডেমো। এখানে মোট গ্রাহক, মাসিক আয়, প্যাকেজ অনুযায়ী ভাগ, মেয়াদ শেষ হওয়া গ্রাহক, বাকি পেমেন্ট, SMS ব্যবহার ও মতামত ফর্মের উত্তর আছে। সাইডবারসহ সাধারণ অ্যাডমিন প্যানেলের মতো।">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f1f4f8;--sf:#fff;--ink:#14213d;--mu:#51607a;--ln:#d9e0ea;--br:#070b2e;--onbr:#fff;--ac:#5b5bf0;--al:#c62828;--albg:#fdecec;--wn:#a15c00;--wnbg:#fff3df;--okbg:#ecebfd;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1523;--sf:#161f33;--ink:#e8edf6;--mu:#a3b0c7;--ln:#2a3652;--br:#0a101c;--onbr:#e8edf6;--ac:#a5a3ff;--al:#ff8a80;--albg:#3a1d22;--wn:#ffc266;--wnbg:#3a2c12;--okbg:#25244a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1523;--sf:#161f33;--ink:#e8edf6;--mu:#a3b0c7;--ln:#2a3652;--br:#0a101c;--onbr:#e8edf6;--ac:#a5a3ff;--al:#ff8a80;--albg:#3a1d22;--wn:#ffc266;--wnbg:#3a2c12;--okbg:#25244a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:16px;line-height:1.6}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+aside{background:var(--br);color:var(--onbr);padding:20px 14px}
+aside .lg{font-weight:700;font-size:20px;padding:0 8px}aside .lg small{display:block;font-weight:400;font-size:12px;opacity:.7}
+aside nav{margin-top:22px;display:flex;flex-direction:column;gap:2px}
+aside a{color:inherit;text-decoration:none;padding:9px 10px;border-radius:6px;opacity:.85}
+aside a.on,aside a:hover,aside a:focus-visible{background:rgba(255,255,255,.12);opacity:1}
+aside .u{margin-top:28px;padding:10px;font-size:14px;opacity:.8;border-top:1px solid rgba(255,255,255,.2)}
+main{padding:22px 24px;min-width:0}
+.top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.top h1{margin:0;font-size:24px}.top p{margin:0;color:var(--mu);font-size:14px}
+input[type=search]{font:inherit;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:8px 12px;min-width:240px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.sum div{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:12px 14px}
+.sum b{display:block;font-size:26px;line-height:1.2}.sum span{color:var(--mu);font-size:14px}
+.sum .r b{color:var(--al)}
+.g{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.pn{background:var(--sf);border:1px solid var(--ln);border-radius:8px;overflow:hidden;margin-bottom:16px}
+.pn h2{margin:0;font-size:17px;padding:12px 16px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;gap:8px}
+.pn h2 span{font-weight:400;color:var(--mu);font-size:14px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--ln)}
+.it:last-child{border-bottom:0}.it b{display:block}.it small{color:var(--mu);font-size:14px}
+.tag{font-size:13px;font-weight:600;padding:2px 9px;border-radius:12px;white-space:nowrap;background:var(--okbg);color:var(--ac)}
+.tag.w{background:var(--wnbg);color:var(--wn)}.tag.a{background:var(--albg);color:var(--al)}
+.act{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.act button{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:6px;padding:5px 12px;background:var(--ac);color:var(--sf);cursor:pointer}
+.empty{padding:18px 16px;color:var(--mu)}
+.pk{padding:12px 16px}.pk p{margin:0 0 3px;display:flex;justify-content:space-between;font-size:15px}
+.bar{height:10px;background:var(--ln);border-radius:5px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--ac)}
+.fb{padding:12px 16px;font-size:15px}.fb p{margin:0 0 6px;display:flex;justify-content:space-between}
+#msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--br);color:var(--onbr);padding:10px 18px;border-radius:8px;display:none;z-index:5}
+.set{padding:12px 16px}.set label{display:block;font-weight:600;margin-bottom:10px}.set input{display:block;width:100%;max-width:320px;font:inherit;padding:8px 10px;border:1px solid var(--ln);border-radius:6px;background:var(--bg);color:var(--ink)}
+.set button{font:inherit;font-weight:600;border:0;border-radius:6px;padding:8px 18px;background:var(--ac);color:var(--sf)}
+.act button.no{background:var(--albg);color:var(--al)}[hidden]{display:none!important}
+@media (max-width:860px){.app{grid-template-columns:1fr}aside{padding:12px}aside nav{flex-direction:row;flex-wrap:wrap;margin-top:10px}aside .u{display:none}aside a{white-space:nowrap}.g{grid-template-columns:1fr}.sum{grid-template-columns:1fr 1fr}main{padding:16px 14px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+<div class="lg">অ্যাডভোকেট ডায়েরি<small>advdiarybd.com · মালিকের প্যানেল</small></div>
+<nav><a href="#home" data-v="home">ওভারভিউ</a><a href="#clients" data-v="clients">গ্রাহক</a><a href="#subs" data-v="subs">সাবস্ক্রিপশন</a><a href="#payment" data-v="payment">পেমেন্ট</a><a href="#sms" data-v="sms">SMS</a><a href="#feedback" data-v="feedback">মতামত</a><a href="#support" data-v="support">সাপোর্ট</a><a href="#settings" data-v="settings">সেটিংস</a></nav>
+<div class="u"><span id="who"></span><br><a href="register.html#login" style="color:inherit">বের হন</a></div>
+</aside>
+<main>
+<div class="top"><div><h1>আমার ড্যাশবোর্ড</h1><p>নমুনা তথ্য দিয়ে সাজানো ডেমো</p></div>
+<input type="search" id="q" placeholder="গ্রাহক খুঁজুন (নাম বা জেলা)" aria-label="গ্রাহক খুঁজুন"></div>
+<div class="sum" id="sum"></div>
+<div class="pn" data-s="home clients"><h2>সব গ্রাহক <span id="c0"></span></h2><div id="all"></div></div>
+<div class="pn" data-s="home payment"><h2>পেমেন্ট যাচাই বাকি <span id="c1"></span></h2><div id="pay"></div></div>
+<div class="pn" data-s="home subs"><h2>মেয়াদ শেষ হচ্ছে <span>৭ দিনের মধ্যে</span></h2><div id="exp"></div></div>
+<div class="pn" data-s="home subs"><h2>প্যাকেজ অনুযায়ী গ্রাহক</h2><div class="pk" id="pk"></div></div>
+<div class="pn" data-s="home sms"><h2>SMS ব্যবহার <span>এই মাস</span></h2><div class="pk"><p><span>পাঠানো হয়েছে</span><b>৪২০ / ৫০০</b></p><div class="bar"><i style="width:84%"></i></div></div></div>
+<div class="pn" data-s="home feedback"><h2>ব্যবহারের মার্কিং <span>গড় ৪.৩ / ৫ (১২ জন)</span></h2><div class="fb"><p><span>★★★★★</span><b>৬ জন</b></p><p><span>★★★★☆</span><b>৪ জন</b></p><p><span>★★★☆☆</span><b>১ জন</b></p><p><span>★★☆☆☆</span><b>১ জন</b></p><p><span>★☆☆☆☆</span><b>০ জন</b></p></div></div>
+<div class="pn" data-s="feedback"><h2>মতামতের উত্তর <span>নমুনা</span></h2>
+<div class="it"><div><b>সবচেয়ে বড় সমস্যা</b><small>তারিখ ভুলে যাওয়া, ডায়েরি হারানো</small></div></div>
+<div class="it"><div><b>সবচেয়ে দরকারি তিনটি সুবিধা</b><small>আগামীকালের তালিকা, মক্কেলকে SMS, ফি-র হিসাব</small></div></div>
+<div class="it"><div><b>আর যা চান</b><small>মোবাইল অ্যাপ</small></div></div></div>
+<div class="pn" data-s="support"><h2>সাপোর্ট</h2><div class="it"><div><b>অ্যাড. সেলিনা আক্তার</b><small>মুহুরির মোবাইল নম্বর বদলাতে চাই</small></div><span class="tag w">উত্তর বাকি</span></div></div>
+<div class="pn" data-s="settings"><h2>সেটিংস</h2><div class="set">
+<label>বিকাশ নম্বর<input type="tel" value="01842126786"></label>
+<label>নগদ নম্বর<input type="tel" value="01728126786"></label>
+<label>হোয়াটসঅ্যাপ নম্বর<input type="tel" value="01842126786"></label>
+<p>প্যাকেজ: বেসিক ৩০০, স্ট্যান্ডার্ড ৫০০, চেম্বার ৭০০ টাকা/মাস</p>
+<button type="button" onclick="msg('ডেমো: সেটিংস এখনো জমা হয় না')">সংরক্ষণ করুন</button></div></div>
+</main>
+</div>
+<div id="msg" role="status"></div>
+<script>
+var P={'বেসিক':300,'স্ট্যান্ডার্ড':500,'চেম্বার':700};
+var cs=[
+{n:'অ্যাড. রফিকুল ইসলাম',d:'রাজশাহী',p:'বেসিক',s:'active',e:'১৫ জানু'},
+{n:'অ্যাড. সেলিনা আক্তার',d:'নাটোর',p:'স্ট্যান্ডার্ড',s:'active',e:'২২ জানু'},
+{n:'অ্যাড. মাহবুবুর রহমান',d:'বগুড়া',p:'চেম্বার',s:'active',e:'৫ ফেব্রু'},
+{n:'অ্যাড. আনোয়ার হোসেন',d:'নওগাঁ',p:'বেসিক',s:'expiring',e:'১৪ ডিসে'},
+{n:'অ্যাড. শাহনাজ পারভীন',d:'পাবনা',p:'স্ট্যান্ডার্ড',s:'expiring',e:'১৬ ডিসে'},
+{n:'অ্যাড. জাহিদুল করিম',d:'রাজশাহী',p:'স্ট্যান্ডার্ড',s:'pending',e:'৩০ ডিসে',t:'বিকাশ · TrxID: DEMO7K21'},
+{n:'অ্যাড. তানভীর আহমেদ',d:'সিরাজগঞ্জ',p:'চেম্বার',s:'pending',e:'২ জানু',t:'নগদ · TrxID: DEMO4M88'},
+{n:'অ্যাড. নুসরাত জাহান',d:'চাঁপাইনবাবগঞ্জ',p:'বেসিক',s:'trial',e:'ট্রায়াল ১৮ ডিসে শেষ'},
+{n:'অ্যাড. কামরুল হাসান',d:'জয়পুরহাট',p:'স্ট্যান্ডার্ড',s:'trial',e:'ট্রায়াল ২৫ ডিসে শেষ'}
+];
+var L={active:['সক্রিয়',''],expiring:['মেয়াদ শেষ হচ্ছে','w'],pending:['পেমেন্ট বাকি','a'],trial:['ফ্রি ট্রায়াল','w']};
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})}
+function msg(t){var m=document.getElementById('msg');m.textContent=t;m.style.display='block';setTimeout(function(){m.style.display='none'},2400)}
+function draw(){
+ var q=document.getElementById('q').value.trim(),all='',pay='',exp='',np=0,ne=0,na=0;
+ cs.forEach(function(x,i){
+  var info='<div><b>'+x.n+'</b><small>'+x.d+' · '+x.p+' প্যাকেজ'+(x.s==='pending'?'<br>'+x.t:'')+'</small></div>';
+  if(x.s==='pending')np++;if(x.s==='expiring')ne++;
+  if(!q||(x.n+x.d).indexOf(q)>=0){na++;all+='<div class="it">'+info+'<span class="tag '+L[x.s][1]+'">'+L[x.s][0]+'</span></div>'}
+  if(x.s==='pending')pay+='<div class="it">'+info+'<div class="act"><span>'+bn(P[x.p])+' টাকা</span><button onclick="ok('+i+')">পেমেন্ট নিশ্চিত</button><button class="no" onclick="no('+i+')">বাতিল</button></div></div>';
+  if(x.s==='expiring')exp+='<div class="it">'+info+'<div class="act"><span class="tag w">'+x.e+'</span><button onclick="rm('+i+')">রিমাইন্ডার</button></div></div>';
+ });
+ document.getElementById('all').innerHTML=all||'<div class="empty">কোনো গ্রাহক পাওয়া যায়নি</div>';
+ document.getElementById('pay').innerHTML=pay||'<div class="empty">কোনো পেমেন্ট বাকি নেই</div>';
+ document.getElementById('exp').innerHTML=exp||'<div class="empty">মেয়াদ শেষ হচ্ছে এমন গ্রাহক নেই</div>';
+ document.getElementById('c0').textContent=bn(na)+' জন';
+ document.getElementById('c1').textContent=bn(np)+' জন';
+ var paid=cs.filter(function(x){return x.s==='active'||x.s==='expiring'}),mrr=0;
+ paid.forEach(function(x){mrr+=P[x.p]});
+ var tr=cs.filter(function(x){return x.s==='trial'}).length;
+ document.getElementById('sum').innerHTML='<div><b>'+bn(cs.length)+'</b><span>মোট গ্রাহক</span></div><div><b>'+bn(tr)+'</b><span>ফ্রি ট্রায়ালে</span></div><div><b>'+bn(mrr.toLocaleString('en-US'))+'</b><span>মাসিক আয় (টাকা)</span></div><div class="r"><b>'+bn(np+ne)+'</b><span>নজর দরকার</span></div>';
+ var h='';
+ Object.keys(P).forEach(function(k){var c=cs.filter(function(x){return x.p===k}).length;h+='<p><span>'+k+'</span><b>'+bn(c)+' জন</b></p><div class="bar"><i style="width:'+Math.round(c/cs.length*100)+'%"></i></div>'});
+ document.getElementById('pk').innerHTML=h;
+}
+function ok(i){cs[i].s='active';draw();msg('পেমেন্ট নিশ্চিত হয়েছে: '+cs[i].n)}
+function no(i){cs[i].s='trial';cs[i].e='TrxID বাতিল';draw();msg('TrxID বাতিল করা হয়েছে: '+cs[i].n)}
+function rm(i){msg('রিমাইন্ডার পাঠানো হয়েছে: '+cs[i].n)}
+function view(){var v=location.hash.slice(1)||'home';
+[].forEach.call(document.querySelectorAll('[data-s]'),function(e){e.hidden=e.getAttribute('data-s').split(' ').indexOf(v)<0});
+[].forEach.call(document.querySelectorAll('[data-v]'),function(a){a.className=a.getAttribute('data-v')===v?'on':''});
+document.getElementById('sum').hidden=v!=='home';document.getElementById('q').hidden=!(v==='home'||v==='clients')}
+window.addEventListener('hashchange',function(){view();scrollTo(0,0)});view();
+document.getElementById('q').addEventListener('input',draw);
+draw();
+</script>
+</body>
+</html>
