@@ -22,7 +22,7 @@ button,.btn{display:block;width:100%;margin-top:14px;border:0;border-radius:999p
 fieldset{border:1px solid #dfe3ec;border-radius:14px;margin:18px 0 0;padding:4px 14px 14px;min-width:0}legend{font-weight:700;padding:0 6px}
 #add{background:#fff;color:#5b5bf0;border:1.5px solid #5b5bf0}
 #done{display:none;text-align:center}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f5f6fa;border-radius:999px;padding:5px;margin-bottom:20px}
+.tabs{display:grid;grid-template-columns:1fr;gap:6px;background:#f5f6fa;border-radius:999px;padding:5px;margin-bottom:20px}
 .tabs button{margin:0;background:none;color:#56627a;padding:9px 6px}
 .tabs button.on{background:linear-gradient(135deg,#d23fc4,#5b5bf0);color:#fff}
 [hidden]{display:none!important}
@@ -32,14 +32,14 @@ fieldset{border:1px solid #dfe3ec;border-radius:14px;margin:18px 0 0;padding:4px
 <body>
 <a class="home" href="advdiarybd.html">← অ্যাডভোকেট ডায়েরি</a>
 <div class="box">
-<div class="tabs"><button type="button" id="tl">লগইন</button><button type="button" id="tr">ফ্রি রেজিস্ট্রেশন</button></div>
+<div class="tabs"><button type="button" id="tl" class="on" hidden>লগইন করুন</button><button type="button" id="tr" class="on">রেজিস্ট্রেশন করুন</button></div>
 <form id="lf" hidden>
 <h1>লগইন করুন</h1>
 <p class="sub">আপনার মোবাইল নম্বর ও পাসওয়ার্ড দিন।</p>
 <label for="lm">মোবাইল নম্বর</label><input id="lm" type="tel" autocomplete="username" required>
 <label for="lp">পাসওয়ার্ড</label><input id="lp" type="password" autocomplete="current-password" required>
 <button type="submit">লগইন</button>
-<p class="note" id="nt" role="status" hidden>লগইন ব্যবস্থা এখনো চালু হয়নি। ডেমো পেজে তথ্য কোথাও জমা হয় না।</p>
+<p class="note" id="nt" role="status" hidden></p>
 </form>
 <div id="rg">
 <div id="ch" style="display:none">
@@ -76,17 +76,39 @@ fieldset{border:1px solid #dfe3ec;border-radius:14px;margin:18px 0 0;padding:4px
 <p class="note">আগামীকালের তালিকা এই নম্বর ও ইমেইলে যাবে (প্যাকেজ অনুযায়ী)।</p>
 <p class="err" id="err" role="alert"></p>
 <button type="submit">অ্যাকাউন্ট খুলুন</button>
-<p class="note">ডেমো পেজ: তথ্য কোথাও জমা হয় না। আসল পাসওয়ার্ড দেবেন না।</p>
+<p class="note">আপনার পাসওয়ার্ড নিরাপদে সংরক্ষিত হবে, আমরা তা দেখতে পাই না।</p>
 </form>
 <div id="done">
-<h1>ফ্রি ট্রায়াল শুরু হয়েছে (ডেমো)</h1>
+<h1>ফ্রি ট্রায়াল শুরু হয়েছে</h1>
 <p id="info"></p>
 <a class="btn" href="#login">লগইন করুন</a>
-<p class="note">ট্রায়াল শেষে বিকাশ বা নগদে টাকা পাঠিয়ে TrxID দিলে মালিক নিশ্চিত করবেন।</p>
+<p class="note">ট্রায়াল শেষে বিকাশ বা নগদে টাকা পাঠিয়ে যে নম্বর থেকে পাঠিয়েছেন সেটি দিলে অ্যাডমিন নিশ্চিত করবেন।</p>
 </div>
 </div>
 </div>
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyCMIM6lc4N7dIOMfesKIkfZnrbYjX3T2IU",
+  authDomain: "advocate-diary-bc595.firebaseapp.com",
+  projectId: "advocate-diary-bc595",
+  storageBucket: "advocate-diary-bc595.firebasestorage.app",
+  messagingSenderId: "117096964025",
+  appId: "1:117096964025:web:7019473c9119bf77afa068"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const MAILHOST = '@advdiarybd.com';
+function authMsg(c){
+ if(c==='auth/email-already-in-use')return 'এই মোবাইল নম্বরে আগেই অ্যাকাউন্ট খোলা আছে। লগইন করুন।';
+ if(c==='auth/weak-password')return 'পাসওয়ার্ড আরও শক্ত দিন';
+ if(c==='auth/network-request-failed')return 'ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন';
+ if(c==='auth/too-many-requests')return 'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন';
+ return 'অ্যাকাউন্ট খোলা যায়নি। আবার চেষ্টা করুন';
+}
 function $(i){return document.getElementById(i)}
 function en(s){return s.replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d)})}
 $('f').addEventListener('input',function(e){e.target.classList.remove('bad');$('err').textContent=''});
@@ -106,7 +128,7 @@ $('add').onclick=function(){
  $('more').appendChild(d);
  if(extra>=N[pk]-2)$('add').style.display='none';
 };
-$('f').addEventListener('submit',function(e){
+$('f').addEventListener('submit',async function(e){
  e.preventDefault();
  var bad=[];
  ['nm','mo','wa','mn','mm','mw','me','em','ds','ct','pw','pw2'].forEach(function(i){$(i).classList.remove('bad')});
@@ -132,14 +154,47 @@ $('f').addEventListener('submit',function(e){
  bad.forEach(function(b){$(b[0]).classList.add('bad')});
  $('err').textContent=bad.length?bad[0][1]:'';
  if(bad.length){$(bad[0][0]).focus();return}
- $('info').textContent=$('nm').value.trim()+', আপনার ১ মাসের ফ্রি ব্যবহার শুরু হলো।';
- $('f').style.display='none';$('done').style.display='block';
+ var btn=$('f').querySelector('button[type=submit]');btn.disabled=true;$('err').textContent='অপেক্ষা করুন...';
+ var cred=null;
+ try{
+  var mob=en(val('mo'));
+  cred=await createUserWithEmailAndPassword(auth,mob+MAILHOST,$('pw').value);
+  var mem=[];
+  if(!$('mu').disabled&&(val('mn')||val('mm')||val('mw')||val('me')))mem.push({role:'muhuri',name:val('mn'),mobile:en(val('mm')),whatsapp:en(val('mw')),email:val('me')});
+  for(var j=1;j<=extra;j++){var y='x'+j;if(val(y+'n')||val(y+'m')||val(y+'w')||val(y+'e'))mem.push({role:'member',name:val(y+'n'),mobile:en(val(y+'m')),whatsapp:en(val(y+'w')),email:val(y+'e')})}
+  var end=new Date(Date.now()+30*86400000);
+  await setDoc(doc(db,'users',cred.user.uid),{
+   name:val('nm'),mobile:mob,whatsapp:en(val('wa')),email:val('em'),district:val('ds'),court:val('ct'),
+   package:pk,role:'lawyer',status:'trial',members:mem,
+   createdAt:serverTimestamp(),trialEnds:Timestamp.fromDate(end)
+  });
+  $('err').textContent='';
+  $('info').textContent=val('nm')+', আপনার ১ মাসের ফ্রি ব্যবহার শুরু হলো।';
+  $('f').style.display='none';$('done').style.display='block';document.querySelector('.tabs').hidden=true;
+ }catch(err){
+  if(cred&&cred.user){try{await cred.user.delete()}catch(x){}}
+  $('err').textContent=(err&&err.code&&err.code.indexOf('auth/')===0)?authMsg(err.code):'তথ্য সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।';
+ }
+ btn.disabled=false;
 });
-function tab(l){$('lf').hidden=!l;$('rg').hidden=l;$('tl').className=l?'on':'';$('tr').className=l?'':'on'}
+function tab(l){$('lf').hidden=!l;$('rg').hidden=l;$('tl').hidden=!l;$('tr').hidden=l;document.querySelector('.tabs').hidden=!l&&$('done').style.display==='block'}
 $('tl').onclick=function(){location.hash='login';tab(true)};
-$('tr').onclick=function(){history.replaceState(null,'',location.pathname+location.search);tab(false)};
 window.addEventListener('hashchange',function(){tab(location.hash==='#login')});
-$('lf').addEventListener('submit',function(e){e.preventDefault();$('nt').hidden=false});
+$('lf').addEventListener('submit',async function(e){
+ e.preventDefault();
+ var b=$('lf').querySelector('button[type=submit]'),n=$('nt'),mob=en($('lm').value.trim());
+ n.hidden=false;
+ if(!/^01[3-9]\d{8}$/.test(mob)){n.textContent='সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন';return}
+ b.disabled=true;n.textContent='অপেক্ষা করুন...';
+ try{
+  var lc=await signInWithEmailAndPassword(auth,mob+MAILHOST,$('lp').value);
+  var snap=await getDoc(doc(db,'users',lc.user.uid)),role=snap.exists()?snap.data().role:'';
+  location.href=(role==='owner')?'advdiarybd-admin.html':'advdiarybd-dashboard-grahok.html';
+ }catch(err){
+  n.textContent=(err&&err.code==='auth/network-request-failed')?'ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন':(err&&err.code==='auth/too-many-requests')?'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন':'মোবাইল নম্বর বা পাসওয়ার্ড ভুল';
+ }
+ b.disabled=false;
+});
 tab(location.hash==='#login');
 </script>
 </body>

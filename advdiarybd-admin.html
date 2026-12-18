@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>আমার ড্যাশবোর্ড | অ্যাডভোকেট ডায়েরি</title>
-<meta name="claude:search" content="অ্যাডভোকেট ডায়েরি সেবার মালিকের নিজস্ব অ্যাডমিন ড্যাশবোর্ডের ডেমো। এখানে মোট গ্রাহক, মাসিক আয়, প্যাকেজ অনুযায়ী ভাগ, মেয়াদ শেষ হওয়া গ্রাহক, বাকি পেমেন্ট, SMS ব্যবহার ও মতামত ফর্মের উত্তর আছে। সাইডবারসহ সাধারণ অ্যাডমিন প্যানেলের মতো।">
+<meta name="claude:search" content="অ্যাডভোকেট ডায়েরি সেবার নিজস্ব অ্যাডমিন ড্যাশবোর্ডের ডেমো। এখানে মোট গ্রাহক, মাসিক আয়, প্যাকেজ অনুযায়ী ভাগ, মেয়াদ শেষ হওয়া গ্রাহক, বাকি পেমেন্ট, SMS ব্যবহার ও মতামত ফর্মের উত্তর আছে। সাইডবারসহ সাধারণ অ্যাডমিন প্যানেলের মতো।">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
 <style>
@@ -50,27 +50,25 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 @media (max-width:860px){.app{grid-template-columns:1fr}aside{padding:12px}aside nav{flex-direction:row;flex-wrap:wrap;margin-top:10px}aside .u{display:none}aside a{white-space:nowrap}.g{grid-template-columns:1fr}.sum{grid-template-columns:1fr 1fr}main{padding:16px 14px}}
 </style>
 </head>
-<body>
+<body style="visibility:hidden">
 <div class="app">
 <aside>
-<div class="lg">অ্যাডভোকেট ডায়েরি<small>advdiarybd.com · মালিকের প্যানেল</small></div>
+<div class="lg">অ্যাডভোকেট ডায়েরি<small>advdiarybd.com · অ্যাডমিন প্যানেল</small></div>
 <nav><a href="#home" data-v="home">ওভারভিউ</a><a href="#clients" data-v="clients">গ্রাহক</a><a href="#subs" data-v="subs">সাবস্ক্রিপশন</a><a href="#payment" data-v="payment">পেমেন্ট</a><a href="#sms" data-v="sms">SMS</a><a href="#feedback" data-v="feedback">মতামত</a><a href="#support" data-v="support">সাপোর্ট</a><a href="#settings" data-v="settings">সেটিংস</a></nav>
-<div class="u"><span id="who"></span><br><a href="register.html#login" style="color:inherit">বের হন</a></div>
+<div class="u"><span id="who"></span><br><a href="malik-login.html" style="color:inherit">বের হন</a></div>
 </aside>
 <main>
-<div class="top"><div><h1>আমার ড্যাশবোর্ড</h1><p>নমুনা তথ্য দিয়ে সাজানো ডেমো</p></div>
+<div class="top"><div><h1>আমার ড্যাশবোর্ড</h1><p>আসল গ্রাহকের তথ্য</p></div>
 <input type="search" id="q" placeholder="গ্রাহক খুঁজুন (নাম বা জেলা)" aria-label="গ্রাহক খুঁজুন"></div>
 <div class="sum" id="sum"></div>
 <div class="pn" data-s="home clients"><h2>সব গ্রাহক <span id="c0"></span></h2><div id="all"></div></div>
 <div class="pn" data-s="home payment"><h2>পেমেন্ট যাচাই বাকি <span id="c1"></span></h2><div id="pay"></div></div>
-<div class="pn" data-s="home subs"><h2>মেয়াদ শেষ হচ্ছে <span>৭ দিনের মধ্যে</span></h2><div id="exp"></div></div>
+<div class="pn" data-s="home subs"><h2>মেয়াদ শেষ বা শেষ হচ্ছে <span>নজর দিন</span></h2><div id="exp"></div></div>
 <div class="pn" data-s="home subs"><h2>প্যাকেজ অনুযায়ী গ্রাহক</h2><div class="pk" id="pk"></div></div>
-<div class="pn" data-s="home sms"><h2>SMS ব্যবহার <span>এই মাস</span></h2><div class="pk"><p><span>পাঠানো হয়েছে</span><b>৪২০ / ৫০০</b></p><div class="bar"><i style="width:84%"></i></div></div></div>
-<div class="pn" data-s="home feedback"><h2>ব্যবহারের মার্কিং <span>গড় ৪.৩ / ৫ (১২ জন)</span></h2><div class="fb"><p><span>★★★★★</span><b>৬ জন</b></p><p><span>★★★★☆</span><b>৪ জন</b></p><p><span>★★★☆☆</span><b>১ জন</b></p><p><span>★★☆☆☆</span><b>১ জন</b></p><p><span>★☆☆☆☆</span><b>০ জন</b></p></div></div>
-<div class="pn" data-s="feedback"><h2>মতামতের উত্তর <span>নমুনা</span></h2>
-<div class="it"><div><b>সবচেয়ে বড় সমস্যা</b><small>তারিখ ভুলে যাওয়া, ডায়েরি হারানো</small></div></div>
-<div class="it"><div><b>সবচেয়ে দরকারি তিনটি সুবিধা</b><small>আগামীকালের তালিকা, মক্কেলকে SMS, ফি-র হিসাব</small></div></div>
-<div class="it"><div><b>আর যা চান</b><small>মোবাইল অ্যাপ</small></div></div></div>
+<div class="pn" data-s="home sms"><h2>মক্কেলকে SMS সেবা <span id="smsAst">লোড হচ্ছে...</span></h2><div class="fb" id="smsAdm"></div></div>
+<div class="pn" data-s="home feedback"><h2>ব্যবহারের মার্কিং <span id="fbnum">লোড হচ্ছে...</span></h2><div class="fb" id="fbsum"></div>
+<div class="fb" id="fbpub" style="border-top:1px solid var(--ln)"></div></div>
+<div class="pn" data-s="feedback"><h2>গ্রাহকদের পরামর্শ <span id="fbc"></span></h2><div id="fbl"></div></div>
 <div class="pn" data-s="support"><h2>সাপোর্ট</h2><div class="it"><div><b>অ্যাড. সেলিনা আক্তার</b><small>মুহুরির মোবাইল নম্বর বদলাতে চাই</small></div><span class="tag w">উত্তর বাকি</span></div></div>
 <div class="pn" data-s="settings"><h2>সেটিংস</h2><div class="set">
 <label>বিকাশ নম্বর<input type="tel" value="01842126786"></label>
@@ -89,22 +87,23 @@ var cs=[
 {n:'অ্যাড. মাহবুবুর রহমান',d:'বগুড়া',p:'চেম্বার',s:'active',e:'৫ ফেব্রু'},
 {n:'অ্যাড. আনোয়ার হোসেন',d:'নওগাঁ',p:'বেসিক',s:'expiring',e:'১৪ ডিসে'},
 {n:'অ্যাড. শাহনাজ পারভীন',d:'পাবনা',p:'স্ট্যান্ডার্ড',s:'expiring',e:'১৬ ডিসে'},
-{n:'অ্যাড. জাহিদুল করিম',d:'রাজশাহী',p:'স্ট্যান্ডার্ড',s:'pending',e:'৩০ ডিসে',t:'বিকাশ · TrxID: DEMO7K21'},
-{n:'অ্যাড. তানভীর আহমেদ',d:'সিরাজগঞ্জ',p:'চেম্বার',s:'pending',e:'২ জানু',t:'নগদ · TrxID: DEMO4M88'},
+{n:'অ্যাড. জাহিদুল করিম',d:'রাজশাহী',p:'স্ট্যান্ডার্ড',s:'pending',e:'৩০ ডিসে',t:'বিকাশ · প্রেরকের নম্বর: 01XXXXXXXXX'},
+{n:'অ্যাড. তানভীর আহমেদ',d:'সিরাজগঞ্জ',p:'চেম্বার',s:'pending',e:'২ জানু',t:'নগদ · প্রেরকের নম্বর: 01XXXXXXXXX'},
 {n:'অ্যাড. নুসরাত জাহান',d:'চাঁপাইনবাবগঞ্জ',p:'বেসিক',s:'trial',e:'ট্রায়াল ১৮ ডিসে শেষ'},
 {n:'অ্যাড. কামরুল হাসান',d:'জয়পুরহাট',p:'স্ট্যান্ডার্ড',s:'trial',e:'ট্রায়াল ২৫ ডিসে শেষ'}
 ];
-var L={active:['সক্রিয়',''],expiring:['মেয়াদ শেষ হচ্ছে','w'],pending:['পেমেন্ট বাকি','a'],trial:['ফ্রি ট্রায়াল','w']};
+var L={active:['সক্রিয়',''],expiring:['মেয়াদ শেষ হচ্ছে','w'],pending:['পেমেন্ট বাকি','a'],trial:['ফ্রি ট্রায়াল','w'],expired:['মেয়াদ শেষ','a'],ended:['ট্রায়াল শেষ','a']};
+function esc(v){return String(v).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})}
 function msg(t){var m=document.getElementById('msg');m.textContent=t;m.style.display='block';setTimeout(function(){m.style.display='none'},2400)}
 function draw(){
  var q=document.getElementById('q').value.trim(),all='',pay='',exp='',np=0,ne=0,na=0;
  cs.forEach(function(x,i){
-  var info='<div><b>'+x.n+'</b><small>'+x.d+' · '+x.p+' প্যাকেজ'+(x.s==='pending'?'<br>'+x.t:'')+'</small></div>';
-  if(x.s==='pending')np++;if(x.s==='expiring')ne++;
+  var info='<div><b>'+esc(x.n)+'</b><small>'+esc(x.d)+' · '+x.p+' প্যাকেজ'+(x.s==='pending'?'<br>'+esc(x.t||''):'')+((x.s==='active'||x.s==='ended')&&x.e?'<br>'+x.e:'')+'</small></div>';
+  if(x.s==='pending')np++;if(x.s==='expiring'||x.s==='expired'||x.s==='ended')ne++;
   if(!q||(x.n+x.d).indexOf(q)>=0){na++;all+='<div class="it">'+info+'<span class="tag '+L[x.s][1]+'">'+L[x.s][0]+'</span></div>'}
   if(x.s==='pending')pay+='<div class="it">'+info+'<div class="act"><span>'+bn(P[x.p])+' টাকা</span><button onclick="ok('+i+')">পেমেন্ট নিশ্চিত</button><button class="no" onclick="no('+i+')">বাতিল</button></div></div>';
-  if(x.s==='expiring')exp+='<div class="it">'+info+'<div class="act"><span class="tag w">'+x.e+'</span><button onclick="rm('+i+')">রিমাইন্ডার</button></div></div>';
+  if(x.s==='expiring'||x.s==='expired'||x.s==='ended')exp+='<div class="it">'+info+'<div class="act"><span class="tag w">'+x.e+'</span><button onclick="rm('+i+')">রিমাইন্ডার</button></div></div>';
  });
  document.getElementById('all').innerHTML=all||'<div class="empty">কোনো গ্রাহক পাওয়া যায়নি</div>';
  document.getElementById('pay').innerHTML=pay||'<div class="empty">কোনো পেমেন্ট বাকি নেই</div>';
@@ -120,7 +119,7 @@ function draw(){
  document.getElementById('pk').innerHTML=h;
 }
 function ok(i){cs[i].s='active';draw();msg('পেমেন্ট নিশ্চিত হয়েছে: '+cs[i].n)}
-function no(i){cs[i].s='trial';cs[i].e='TrxID বাতিল';draw();msg('TrxID বাতিল করা হয়েছে: '+cs[i].n)}
+function no(i){cs[i].s='trial';cs[i].e='পেমেন্ট বাতিল';draw();msg('পেমেন্ট বাতিল করা হয়েছে: '+cs[i].n)}
 function rm(i){msg('রিমাইন্ডার পাঠানো হয়েছে: '+cs[i].n)}
 function view(){var v=location.hash.slice(1)||'home';
 [].forEach.call(document.querySelectorAll('[data-s]'),function(e){e.hidden=e.getAttribute('data-s').split(' ').indexOf(v)<0});
@@ -129,6 +128,153 @@ document.getElementById('sum').hidden=v!=='home';document.getElementById('q').hi
 window.addEventListener('hashchange',function(){view();scrollTo(0,0)});view();
 document.getElementById('q').addEventListener('input',draw);
 draw();
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, collection, getDocs, setDoc, updateDoc, arrayUnion, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const app = initializeApp({
+  apiKey: "AIzaSyCMIM6lc4N7dIOMfesKIkfZnrbYjX3T2IU",
+  authDomain: "advocate-diary-bc595.firebaseapp.com",
+  projectId: "advocate-diary-bc595",
+  storageBucket: "advocate-diary-bc595.firebasestorage.app",
+  messagingSenderId: "117096964025",
+  appId: "1:117096964025:web:7019473c9119bf77afa068"
+});
+const auth = getAuth(app), db = getFirestore(app);
+const PK = {basic:'বেসিক', standard:'স্ট্যান্ডার্ড', chamber:'চেম্বার'};
+const MN = ['জানু','ফেব্রু','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টে','অক্টো','নভে','ডিসে'];
+function day(t){ return bn(t.getDate()) + ' ' + MN[t.getMonth()]; }
+function toRow(id, x){
+  let st = x.status || 'trial', e = '', t = '';
+  if(st === 'active' && x.paidUntil && x.paidUntil.toDate){
+    const u = x.paidUntil.toDate(), left = u - Date.now();
+    e = 'মেয়াদ ' + day(u);
+    if(left < 0) st = 'expired'; else if(left < 7*86400000) st = 'expiring';
+  } else if(st === 'trial' && x.trialEnds && x.trialEnds.toDate){
+    const end = x.trialEnds.toDate();
+    e = 'ট্রায়াল ' + day(end) + ' শেষ';
+    if(end < new Date()) st = 'ended';
+  }
+  const pay = x.payment || {};
+  const mt = {bkash:'বিকাশ', nagad:'নগদ'}[pay.method] || '';
+  t = pay.sender ? mt + ' · প্রেরকের নম্বর: ' + pay.sender + (pay.pkg ? ' · প্যাকেজ: ' + PK[pay.pkg] : '') : (pay.trx ? mt + ' · TrxID: ' + pay.trx : 'পেমেন্টের নম্বর পাওয়া যায়নি');
+  return {id:id, raw:x, n:x.name||'', d:x.district||'', p:PK[(st==='pending'&&pay.pkg)?pay.pkg:x.package]||'বেসিক', s:st, e:e, t:t};
+}
+async function save(i, changes, local, done){
+  const row = cs[i];
+  try{
+    await updateDoc(doc(db,'users',row.id), changes);
+    cs[i] = toRow(row.id, Object.assign({}, row.raw, local));
+    draw();
+    msg(done + ': ' + row.n);
+  }catch(err){
+    msg(err && err.code === 'permission-denied' ? 'অনুমতি নেই। Firestore Rules দেখুন।' : 'জমা হয়নি। আবার চেষ্টা করুন।');
+  }
+}
+window.ok = function(i){
+  const row = cs[i];
+  if(!confirm(row.n + '\n' + row.t + '\n\nনিজের বিকাশ/নগদ অ্যাপে এই নম্বর থেকে টাকা পেয়েছেন? ৩০ দিনের জন্য সক্রিয় হবে।')) return;
+  const ms = function(t){ return t && t.toDate ? t.toDate().getTime() : 0; };
+  const old = Math.max(ms(row.raw.paidUntil), ms(row.raw.trialEnds));
+  const until = Timestamp.fromDate(new Date(Math.max(old, Date.now()) + 30*86400000));
+  const pk = row.raw.payment && row.raw.payment.pkg, ch = {status:'active', paidUntil:until, paidAt:serverTimestamp()}, lo = {status:'active', paidUntil:until};
+  if(pk){ ch.package = pk; lo.package = pk; }
+  const pm = row.raw.payment || {}, entry = {pkg: pk || row.raw.package || '', method: pm.method || '', sender: pm.sender || '', at: Timestamp.now(), until: until};
+  ch.payHist = arrayUnion(entry); lo.payHist = (row.raw.payHist || []).concat([entry]);
+  save(i, ch, lo, 'পেমেন্ট নিশ্চিত হয়েছে');
+};
+window.no = function(i){
+  const row = cs[i];
+  if(!confirm(row.n + '\n' + row.t + '\n\nএই পেমেন্ট বাতিল করবেন? (নিজের অ্যাপে মেলেনি)')) return;
+  const back = row.raw.paidUntil ? 'active' : 'trial';
+  save(i, {status:back, 'payment.rejected':true}, {status:back}, 'পেমেন্ট বাতিল হয়েছে');
+};
+const STR = function(n){ n = Math.max(0, Math.min(3, n|0)); return '★'.repeat(n) + '☆'.repeat(3 - n); };
+const WD = {1:'খারাপ', 2:'ভালো', 3:'খুব ভালো'};
+let fbs = [], pub = null;
+function stat(){
+  const d = {1:0,2:0,3:0}; 
+  fbs.forEach(function(x){ let r = +x.rating; if(r >= 1){ if(r > 3) r = 3; d[r]++; } });
+  const n = d[1]+d[2]+d[3];
+  return {d:d, n:n, pct:n ? Math.round((d[2]+d[3]) / n * 100) : 0, pct3:n ? Math.round(d[3] / n * 100) : 0};
+}
+function drawFb(){
+  const t = stat();
+  document.getElementById('fbnum').textContent = t.n ? bn(t.pct) + '% সন্তুষ্ট (' + bn(t.n) + ' জন দিয়েছেন)' : 'এখনো কেউ দেননি';
+  let h = '';
+  [3,2,1].forEach(function(k){ h += '<p><span>' + STR(k) + ' ' + WD[k] + '</span><b>' + bn(t.d[k]) + ' জন</b></p>'; });
+  document.getElementById('fbsum').innerHTML = h;
+  let ph = '<p><b>ল্যান্ডিং পেজে প্রকাশ:</b> ' + (pub && pub.show ? 'চালু আছে (' + bn(pub.pct) + '% সন্তুষ্ট দেখাচ্ছে)' : 'বন্ধ আছে, কেউ দেখতে পাচ্ছে না') + '</p>';
+  ph += '<div class="act" style="justify-content:flex-start"><button onclick="pubFb(true)"' + (t.n ? '' : ' disabled') + '>' + (pub && pub.show ? 'নতুন ফলাফল দিয়ে হালনাগাদ করুন' : 'ল্যান্ডিং পেজে প্রকাশ করুন') + '</button>' + (pub && pub.show ? '<button class="no" onclick="pubFb(false)">প্রকাশ বন্ধ করুন</button>' : '') + '</div>';
+  document.getElementById('fbpub').innerHTML = ph;
+  const list = fbs.slice().sort(function(a,b){ return (b.at && b.at.toDate ? b.at.toDate() : 0) - (a.at && a.at.toDate ? a.at.toDate() : 0); });
+  document.getElementById('fbc').textContent = bn(list.length) + ' জন';
+  document.getElementById('fbl').innerHTML = list.length ? list.map(function(x){
+    const dt = x.at && x.at.toDate ? x.at.toDate() : null;
+    return '<div class="it"><div><b>' + esc(x.name || '') + ' <span style="font-weight:400;color:var(--mu)">· ' + esc(x.district || '') + '</span></b><small style="color:#d97706">' + STR(+x.rating || 0) + ' ' + (WD[Math.min(3, +x.rating || 0)] || '') + '</small>' + (x.note ? '<br><small>' + esc(x.note) + '</small>' : '') + '</div><span class="tag">' + (dt ? bn(dt.getDate()) + ' ' + MN[dt.getMonth()] : '') + '</span></div>';
+  }).join('') : '<div class="empty">এখনো কেউ মতামত দেননি</div>';
+}
+window.pubFb = async function(show){
+  const t = stat();
+  if(show && !confirm('ল্যান্ডিং পেজে সবার সামনে ' + bn(t.pct) + '% গ্রাহক সন্তুষ্ট দেখানো হবে (মোট ' + bn(t.n) + ' জনের মার্কিং থেকে)। প্রকাশ করবেন?')) return;
+  try{
+    const data = show ? {show:true, pct:t.pct, pct3:t.pct3, count:t.n, d1:t.d[1], d2:t.d[2], d3:t.d[3], at:serverTimestamp()} : Object.assign({}, pub || {pct:0, count:0}, {show:false, at:serverTimestamp()});
+    await setDoc(doc(db,'public','rating'), data);
+    pub = {show:show, pct:data.pct, count:data.count};
+    drawFb();
+    msg(show ? 'ল্যান্ডিং পেজে প্রকাশ হয়েছে' : 'প্রকাশ বন্ধ করা হয়েছে');
+  }catch(err){ msg('জমা হয়নি। Firestore Rules দেখুন।'); }
+};
+async function loadFb(){
+  try{ const sn = await getDocs(collection(db,'feedback')); fbs = []; sn.forEach(function(d){ fbs.push(d.data()); }); }catch(e){ fbs = []; }
+  try{ const p = await getDoc(doc(db,'public','rating')); pub = p.exists() ? p.data() : null; }catch(e){ pub = null; }
+  drawFb();
+}
+
+let smsEn = false;
+function drawSmsAdm(){
+  document.getElementById('smsAst').textContent = smsEn ? 'চালু আছে' : 'বন্ধ আছে';
+  document.getElementById('smsAdm').innerHTML = '<p>' + (smsEn ? 'গ্রাহকরা (স্ট্যান্ডার্ড ও চেম্বার) SMS পাতায় "চালু" দেখছেন।' : 'গ্রাহকরা SMS পাতায় "এখনো চালু হয়নি" দেখছেন, তবে আগে থেকে পছন্দ ঠিক করে রাখতে পারছেন।') + '</p><p style="color:var(--mu);font-size:14px">সতর্কতা: SMS প্যাকেজ কেনা ও বার্তা পাঠানোর সংযোগ (Apps Script) দেওয়া না হওয়া পর্যন্ত চালু করবেন না। চালু করলে গ্রাহক ভাববেন SMS যাচ্ছে।</p><div class="act" style="justify-content:flex-start"><button' + (smsEn ? ' class="no"' : '') + ' onclick="smsSw(' + (smsEn ? 'false' : 'true') + ')">' + (smsEn ? 'SMS সেবা বন্ধ করুন' : 'SMS সেবা চালু করুন') + '</button></div>';
+}
+window.smsSw = async function(on){
+  if(on && !confirm('SMS সেবা চালু করবেন? আগে SMS প্যাকেজ কিনে বার্তা পাঠানোর সংযোগ শেষ করে নিয়েছেন তো?')) return;
+  try{
+    await setDoc(doc(db,'public','sms'), {enabled:on, at:serverTimestamp()});
+    smsEn = on; drawSmsAdm();
+    msg(on ? 'SMS সেবা চালু হয়েছে' : 'SMS সেবা বন্ধ করা হয়েছে');
+  }catch(err){ msg('জমা হয়নি। Firestore Rules দেখুন।'); }
+};
+async function loadSms(){
+  try{ const q = await getDoc(doc(db,'public','sms')); smsEn = q.exists() && q.data().enabled === true; }catch(e){ smsEn = false; }
+  drawSmsAdm();
+}
+function toLogin(){ location.replace('malik-login.html'); }
+document.querySelector('.u a').addEventListener('click', function(e){
+  e.preventDefault();
+  signOut(auth).finally(toLogin);
+});
+onAuthStateChanged(auth, async function(u){
+  if(!u){ toLogin(); return; }
+  try{
+  const me = await getDoc(doc(db,'users',u.uid));
+    if(!me.exists() || me.data().role !== 'owner'){ await signOut(auth); toLogin(); return; }
+    document.getElementById('who').textContent = me.data().name || '';
+    const snap = await getDocs(collection(db,'users'));
+    cs.length = 0;
+    snap.forEach(function(d){
+      const x = d.data();
+      if(x.role === 'lawyer') cs.push(toRow(d.id, x));
+    });
+    draw();
+    loadFb();
+    loadSms();
+    document.body.style.visibility = 'visible';
+  }catch(err){
+    document.body.style.visibility = 'visible';
+    msg('তথ্য আনা যায়নি। পাতা রিফ্রেশ করুন।');
+  }
+});
 </script>
 </body>
 </html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>অ্যাডমিন লগইন | অ্যাডভোকেট ডায়েরি</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:16px;line-height:1.6;color:#14213d;background:linear-gradient(160deg,#070b2e,#141a52);padding:24px 14px}
+.box{width:100%;max-width:400px;background:#fff;border-radius:22px;padding:28px}
+h1{margin:0;font-size:24px}
+.sub{margin:4px 0 8px;color:#56627a}
+label{display:block;font-weight:600;margin:14px 0 5px}
+input{width:100%;font:inherit;color:inherit;background:#f5f6fa;border:1px solid #dfe3ec;border-radius:10px;padding:10px 12px}
+button{width:100%;margin-top:18px;border:0;border-radius:999px;padding:12px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,#d23fc4,#5b5bf0);cursor:pointer}
+#nt{font-size:14px;margin:12px 0 0;text-align:center;color:#c62828;white-space:pre-line;word-break:break-all}
+</style>
+</head>
+<body>
+<form class="box" id="lf">
+<h1>অ্যাডমিন লগইন</h1>
+<p class="sub">অ্যাডভোকেট ডায়েরি · অ্যাডমিন প্যানেল</p>
+<label for="lm">মোবাইল নম্বর</label><input id="lm" type="tel" autocomplete="username" required>
+<label for="lp">পাসওয়ার্ড</label><input id="lp" type="password" autocomplete="current-password" required>
+<button type="submit">লগইন</button>
+<p id="nt" role="status"></p>
+</form>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const app = initializeApp({
+  apiKey: "AIzaSyCMIM6lc4N7dIOMfesKIkfZnrbYjX3T2IU",
+  authDomain: "advocate-diary-bc595.firebaseapp.com",
+  projectId: "advocate-diary-bc595",
+  storageBucket: "advocate-diary-bc595.firebasestorage.app",
+  messagingSenderId: "117096964025",
+  appId: "1:117096964025:web:7019473c9119bf77afa068"
+});
+const auth = getAuth(app), db = getFirestore(app);
+const $ = function(i){ return document.getElementById(i); };
+const en = function(s){ return s.replace(/[০-৯]/g, function(d){ return '০১২৩৪৫৬৭৮৯'.indexOf(d); }); };
+$('lf').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const b = $('lf').querySelector('button'), n = $('nt'), mob = en($('lm').value.trim());
+  if(!/^01[3-9]\d{8}$/.test(mob)){ n.textContent = 'সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন'; return; }
+  b.disabled = true; n.textContent = 'অপেক্ষা করুন...';
+  try{
+    const c = await signInWithEmailAndPassword(auth, mob + '@advdiarybd.com', $('lp').value);
+    const snap = await getDoc(doc(db, 'users', c.user.uid));
+    if(snap.exists() && snap.data().role === 'owner'){ location.href = 'advdiarybd-admin.html'; return; }
+    const why = snap.exists() ? 'role: [' + snap.data().role + ']' : 'users-এ এই UID-র কোনো নথি নেই';
+    await signOut(auth);
+    n.textContent = 'এই অ্যাকাউন্টটি অ্যাডমিনের নয়।\n' + why + '\nUID: ' + c.user.uid;
+  }catch(err){
+    const code = (err && err.code) || '';
+    n.textContent = code === 'auth/invalid-credential' ? 'মোবাইল নম্বর বা পাসওয়ার্ড ভুল' : 'লগইন করা যায়নি।\n' + code;
+  }
+  b.disabled = false;
+});
+</script>
+</body>
+</html>
