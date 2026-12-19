@@ -69,13 +69,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <div class="pn" data-s="home feedback"><h2>ব্যবহারের মার্কিং <span id="fbnum">লোড হচ্ছে...</span></h2><div class="fb" id="fbsum"></div>
 <div class="fb" id="fbpub" style="border-top:1px solid var(--ln)"></div></div>
 <div class="pn" data-s="feedback"><h2>গ্রাহকদের পরামর্শ <span id="fbc"></span></h2><div id="fbl"></div></div>
-<div class="pn" data-s="support"><h2>সাপোর্ট</h2><div class="it"><div><b>অ্যাড. সেলিনা আক্তার</b><small>মুহুরির মোবাইল নম্বর বদলাতে চাই</small></div><span class="tag w">উত্তর বাকি</span></div></div>
+<div class="pn" data-s="support"><h2>সাপোর্ট</h2><div class="empty">গ্রাহকরা এখন আপনার হোয়াটসঅ্যাপে সরাসরি লেখেন। এখানে আলাদা সাপোর্ট বাক্স পরে যুক্ত হবে।</div></div>
 <div class="pn" data-s="settings"><h2>সেটিংস</h2><div class="set">
-<label>বিকাশ নম্বর<input type="tel" value="01842126786"></label>
-<label>নগদ নম্বর<input type="tel" value="01728126786"></label>
-<label>হোয়াটসঅ্যাপ নম্বর<input type="tel" value="01842126786"></label>
-<p>প্যাকেজ: বেসিক ৩০০, স্ট্যান্ডার্ড ৫০০, চেম্বার ৭০০ টাকা/মাস</p>
-<button type="button" onclick="msg('ডেমো: সেটিংস এখনো জমা হয় না')">সংরক্ষণ করুন</button></div></div>
+<label>বিকাশ নম্বর<input type="tel" id="st_bk" value="01842126786" maxlength="11"></label>
+<label>নগদ নম্বর<input type="tel" id="st_ng" value="01728126786" maxlength="11"></label>
+<label>হোয়াটসঅ্যাপ নম্বর (ল্যান্ডিং পেজের বোতামে যাবে)<input type="tel" id="st_wa" value="01842126786" maxlength="11"></label>
+<p>এই নম্বরগুলো গ্রাহকের পেমেন্টের নির্দেশনায় ও ল্যান্ডিং পেজে নিজে থেকে বদলে যাবে।</p>
+<p style="color:var(--mu);font-size:14px">প্যাকেজ: বেসিক ৩০০, স্ট্যান্ডার্ড ৫০০, চেম্বার ৭০০ টাকা/মাস</p>
+<button type="button" id="st_save">সংরক্ষণ করুন</button></div></div>
 </main>
 </div>
 <div id="msg" role="status"></div>
@@ -102,8 +103,8 @@ function draw(){
   var info='<div><b>'+esc(x.n)+'</b><small>'+esc(x.d)+' · '+x.p+' প্যাকেজ'+(x.s==='pending'?'<br>'+esc(x.t||''):'')+((x.s==='active'||x.s==='ended')&&x.e?'<br>'+x.e:'')+'</small></div>';
   if(x.s==='pending')np++;if(x.s==='expiring'||x.s==='expired'||x.s==='ended')ne++;
   if(!q||(x.n+x.d).indexOf(q)>=0){na++;all+='<div class="it">'+info+'<span class="tag '+L[x.s][1]+'">'+L[x.s][0]+'</span></div>'}
-  if(x.s==='pending')pay+='<div class="it">'+info+'<div class="act"><span>'+bn(P[x.p])+' টাকা</span><button onclick="ok('+i+')">পেমেন্ট নিশ্চিত</button><button class="no" onclick="no('+i+')">বাতিল</button></div></div>';
-  if(x.s==='expiring'||x.s==='expired'||x.s==='ended')exp+='<div class="it">'+info+'<div class="act"><span class="tag w">'+x.e+'</span><button onclick="rm('+i+')">রিমাইন্ডার</button></div></div>';
+  if(x.s==='pending')pay+='<div class="it">'+info+'<div class="act"><span>'+bn(((x.raw&&x.raw.payment&&x.raw.payment.per==='y')?P[x.p]*10:P[x.p]).toLocaleString('en-US'))+' টাকা'+((x.raw&&x.raw.payment&&x.raw.payment.per==='y')?' (বার্ষিক)':'')+'</span><button onclick="ok('+i+')">পেমেন্ট নিশ্চিত</button><button class="no" onclick="no('+i+')">বাতিল</button></div></div>';
+  if(x.s==='expiring'||x.s==='expired'||x.s==='ended')exp+='<div class="it">'+info+'<div class="act"><span class="tag w">'+x.e+'</span><button onclick="rm('+i+')">হোয়াটসঅ্যাপে রিমাইন্ডার</button></div></div>';
  });
  document.getElementById('all').innerHTML=all||'<div class="empty">কোনো গ্রাহক পাওয়া যায়নি</div>';
  document.getElementById('pay').innerHTML=pay||'<div class="empty">কোনো পেমেন্ট বাকি নেই</div>';
@@ -120,7 +121,7 @@ function draw(){
 }
 function ok(i){cs[i].s='active';draw();msg('পেমেন্ট নিশ্চিত হয়েছে: '+cs[i].n)}
 function no(i){cs[i].s='trial';cs[i].e='পেমেন্ট বাতিল';draw();msg('পেমেন্ট বাতিল করা হয়েছে: '+cs[i].n)}
-function rm(i){msg('রিমাইন্ডার পাঠানো হয়েছে: '+cs[i].n)}
+function rm(i){}
 function view(){var v=location.hash.slice(1)||'home';
 [].forEach.call(document.querySelectorAll('[data-s]'),function(e){e.hidden=e.getAttribute('data-s').split(' ').indexOf(v)<0});
 [].forEach.call(document.querySelectorAll('[data-v]'),function(a){a.className=a.getAttribute('data-v')===v?'on':''});
@@ -158,7 +159,7 @@ function toRow(id, x){
   }
   const pay = x.payment || {};
   const mt = {bkash:'বিকাশ', nagad:'নগদ'}[pay.method] || '';
-  t = pay.sender ? mt + ' · প্রেরকের নম্বর: ' + pay.sender + (pay.pkg ? ' · প্যাকেজ: ' + PK[pay.pkg] : '') : (pay.trx ? mt + ' · TrxID: ' + pay.trx : 'পেমেন্টের নম্বর পাওয়া যায়নি');
+  t = pay.sender ? mt + ' · প্রেরকের নম্বর: ' + pay.sender + (pay.pkg ? ' · প্যাকেজ: ' + PK[pay.pkg] + (pay.per === 'y' ? ' (বার্ষিক)' : ' (মাসিক)') : '') : (pay.trx ? mt + ' · TrxID: ' + pay.trx : 'পেমেন্টের নম্বর পাওয়া যায়নি');
   return {id:id, raw:x, n:x.name||'', d:x.district||'', p:PK[(st==='pending'&&pay.pkg)?pay.pkg:x.package]||'বেসিক', s:st, e:e, t:t};
 }
 async function save(i, changes, local, done){
@@ -174,13 +175,13 @@ async function save(i, changes, local, done){
 }
 window.ok = function(i){
   const row = cs[i];
-  if(!confirm(row.n + '\n' + row.t + '\n\nনিজের বিকাশ/নগদ অ্যাপে এই নম্বর থেকে টাকা পেয়েছেন? ৩০ দিনের জন্য সক্রিয় হবে।')) return;
+  if(!confirm(row.n + '\n' + row.t + '\n\nনিজের বিকাশ/নগদ অ্যাপে এই নম্বর থেকে টাকা পেয়েছেন? ' + ((row.raw.payment && row.raw.payment.per === 'y') ? '১ বছরের (৩৬৫ দিন)' : '৩০ দিনের') + ' জন্য সক্রিয় হবে।')) return;
   const ms = function(t){ return t && t.toDate ? t.toDate().getTime() : 0; };
   const old = Math.max(ms(row.raw.paidUntil), ms(row.raw.trialEnds));
-  const until = Timestamp.fromDate(new Date(Math.max(old, Date.now()) + 30*86400000));
+  const until = Timestamp.fromDate(new Date(Math.max(old, Date.now()) + ((row.raw.payment && row.raw.payment.per === 'y') ? 365 : 30)*86400000));
   const pk = row.raw.payment && row.raw.payment.pkg, ch = {status:'active', paidUntil:until, paidAt:serverTimestamp()}, lo = {status:'active', paidUntil:until};
   if(pk){ ch.package = pk; lo.package = pk; }
-  const pm = row.raw.payment || {}, entry = {pkg: pk || row.raw.package || '', method: pm.method || '', sender: pm.sender || '', at: Timestamp.now(), until: until};
+  const pm = row.raw.payment || {}, entry = {pkg: pk || row.raw.package || '', method: pm.method || '', sender: pm.sender || '', per: pm.per === 'y' ? 'y' : 'm', at: Timestamp.now(), until: until};
   ch.payHist = arrayUnion(entry); lo.payHist = (row.raw.payHist || []).concat([entry]);
   save(i, ch, lo, 'পেমেন্ট নিশ্চিত হয়েছে');
 };
@@ -249,6 +250,39 @@ async function loadSms(){
   try{ const q = await getDoc(doc(db,'public','sms')); smsEn = q.exists() && q.data().enabled === true; }catch(e){ smsEn = false; }
   drawSmsAdm();
 }
+
+let PAYN = {bkash:'01842126786', nagad:'01728126786'};
+window.rm = function(i){
+  const row = cs[i], r = row.raw || {};
+  const num = String(r.whatsapp || r.mobile || '').replace(/\D/g,'');
+  if(!/^01[3-9]\d{8}$/.test(num)){ msg('এই গ্রাহকের সঠিক মোবাইল নম্বর নেই'); return; }
+  const t = 'আসসালামু আলাইকুম ' + (row.n || '') + ', আপনার অ্যাডভোকেট ডায়েরির মেয়াদ শেষ হচ্ছে বা শেষ হয়েছে। নবায়ন করতে বিকাশ ' + PAYN.bkash + ' অথবা নগদ ' + PAYN.nagad + ' নম্বরে সেন্ড মানি করে ড্যাশবোর্ডে যে নম্বর থেকে পাঠিয়েছেন সেটি দিন। ধন্যবাদ।';
+  window.open('https://wa.me/88' + num + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
+};
+async function loadSet(){
+  try{
+    const q = await getDoc(doc(db,'public','settings'));
+    if(q.exists()){
+      const d = q.data();
+      if(d.bkash) document.getElementById('st_bk').value = d.bkash;
+      if(d.nagad) document.getElementById('st_ng').value = d.nagad;
+      if(d.whatsapp) document.getElementById('st_wa').value = d.whatsapp;
+      PAYN = {bkash:document.getElementById('st_bk').value, nagad:document.getElementById('st_ng').value};
+    }
+  }catch(e){}
+}
+document.getElementById('st_save').addEventListener('click', async function(){
+  const v = function(i){ return document.getElementById(i).value.replace(/[০-৯]/g, function(d){ return '০১২৩৪৫৬৭৮৯'.indexOf(d); }).replace(/\D/g,''); };
+  const bk = v('st_bk'), ng = v('st_ng'), wa = v('st_wa'), ok = /^01[3-9]\d{8}$/;
+  if(!ok.test(bk) || !ok.test(ng) || !ok.test(wa)){ msg('তিনটি নম্বরই সঠিক ১১ সংখ্যার দিন'); return; }
+  const b = document.getElementById('st_save'); b.disabled = true;
+  try{
+    await setDoc(doc(db,'public','settings'), {bkash:bk, nagad:ng, whatsapp:wa, at:serverTimestamp()});
+    PAYN = {bkash:bk, nagad:ng};
+    msg('সেটিংস সফলভাবে সংরক্ষিত হয়েছে');
+  }catch(err){ msg(err && err.code === 'permission-denied' ? 'অনুমতি নেই। Firestore Rules দেখুন।' : 'জমা হয়নি। আবার চেষ্টা করুন।'); }
+  b.disabled = false;
+});
 function toLogin(){ location.replace('malik-login.html'); }
 document.querySelector('.u a').addEventListener('click', function(e){
   e.preventDefault();
@@ -269,6 +303,7 @@ onAuthStateChanged(auth, async function(u){
     draw();
     loadFb();
     loadSms();
+    loadSet();
     document.body.style.visibility = 'visible';
   }catch(err){
     document.body.style.visibility = 'visible';

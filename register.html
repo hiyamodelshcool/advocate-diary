@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<title>ফ্রি অ্যাকাউন্ট খুলুন | অ্যাডভোকেট ডায়েরি</title>
+<title>অ্যাকাউন্ট খুলুন | অ্যাডভোকেট ডায়েরি</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
 <style>
@@ -18,6 +18,7 @@ input,select{width:100%;font:inherit;color:inherit;background:#f5f6fa;border:1px
 .bad{border-color:#c62828;background:#fdecec}
 .err{color:#c62828;font-size:14px;margin:12px 0 0;min-height:1em}
 button,.btn{display:block;width:100%;margin-top:14px;border:0;border-radius:999px;padding:12px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,#d23fc4,#5b5bf0);cursor:pointer;text-align:center;text-decoration:none}
+.pinfo{background:#f5f6fa;border:1px dashed #b9c1d4;border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:15px;line-height:1.6}.pinfo ol{margin:6px 0 4px;padding-left:20px}.pinfo li{margin:0 0 5px}
 .note{font-size:14px;color:#56627a;margin:12px 0 0;text-align:center}
 fieldset{border:1px solid #dfe3ec;border-radius:14px;margin:18px 0 0;padding:4px 14px 14px;min-width:0}legend{font-weight:700;padding:0 6px}
 #add{background:#fff;color:#5b5bf0;border:1.5px solid #5b5bf0}
@@ -44,14 +45,15 @@ fieldset{border:1px solid #dfe3ec;border-radius:14px;margin:18px 0 0;padding:4px
 <div id="rg">
 <div id="ch" style="display:none">
 <h1>আগে প্যাকেজ বেছে নিন</h1>
-<button type="button" data-p="basic">বেসিক: ১ জন (৩০০ টাকা/মাস)</button>
+<button type="button" data-p="basic">বেসিক: ১ জন (৩০০ টাকা/মাস, প্রথম ১ মাস ফ্রি)</button>
 <button type="button" data-p="standard">স্ট্যান্ডার্ড: ২ জন (৫০০ টাকা/মাস)</button>
-<button type="button" data-p="chamber">চেম্বার: ৫ জন (৭০০ টাকা/মাস)</button>
-<p class="note">প্রথম ১ মাস সব প্যাকেজ ফ্রি।</p>
+<button type="button" data-p="chamber">চেম্বার: ৪ জন (৭০০ টাকা/মাস)</button>
+<p class="note">প্রথম ১ মাস ফ্রি শুধু বেসিক প্যাকেজে। স্ট্যান্ডার্ড ও চেম্বারে শুরুতেই প্যাকেজের টাকা পাঠাতে হয়।</p>
 </div>
 <form id="f" novalidate>
-<h1>ফ্রি অ্যাকাউন্ট খুলুন</h1>
-<p class="sub">প্রথম ১ মাস সম্পূর্ণ ফ্রি। এখন কোনো টাকা লাগবে না।</p>
+<h1 id="h1r">অ্যাকাউন্ট খুলুন</h1>
+<p class="sub" id="subr">বেসিক প্যাকেজে প্রথম ১ মাস সম্পূর্ণ ফ্রি। এখন কোনো টাকা লাগবে না।</p>
+<div class="pinfo" id="payinfo" hidden><b>পেমেন্ট করার নিয়ম</b><ol><li>বিকাশ <b id="pbk">01842126786</b> অথবা নগদ <b id="png">01728126786</b> নম্বরে মাসিক <b id="pm1"></b> অথবা বার্ষিক <b id="py1"></b> সেন্ড মানি করুন।</li><li>নিচের ফর্মে আপনার তথ্য ও যে নম্বর থেকে টাকা পাঠিয়েছেন সেটি দিন।</li><li>"অ্যাকাউন্ট খুলুন" চাপুন। অ্যাডমিন টাকা মিলিয়ে নিলে আপনার প্যাকেজ চালু হবে।</li><li>সহকারীদের লগইন পরে ড্যাশবোর্ডের মেনু থেকে যোগ করবেন।</li></ol></div>
 <div class="two">
 <div><label for="nm">আপনার নাম *</label><input id="nm" autocomplete="name"></div>
 <div><label for="mo">মোবাইল *</label><input id="mo" type="tel" placeholder="01XXXXXXXXX" autocomplete="tel"></div>
@@ -71,6 +73,7 @@ fieldset{border:1px solid #dfe3ec;border-radius:14px;margin:18px 0 0;padding:4px
 <div><label for="me">ইমেইল (যদি থাকে)</label><input id="me" type="email"></div>
 </div>
 </fieldset>
+<fieldset id="pf" hidden><legend>পেমেন্টের তথ্য</legend><div class="two"><div><label for="pper">কত সময়ের জন্য *</label><select id="pper"><option value="m">মাসিক (৩০ দিন)</option><option value="y">বার্ষিক (২ মাস ফ্রি)</option></select></div><div><label for="pmt">কোনটিতে পাঠিয়েছেন *</label><select id="pmt"><option value="bkash">বিকাশ</option><option value="nagad">নগদ</option></select></div><div style="grid-column:1/-1"><label for="psd">যে নম্বর থেকে টাকা পাঠিয়েছেন *</label><input id="psd" type="tel" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" autocomplete="off"></div></div></fieldset>
 <div id="more"></div>
 <button type="button" id="add">+ আরও একজন সদস্য যোগ করুন</button>
 <p class="note">আগামীকালের তালিকা এই নম্বর ও ইমেইলে যাবে (প্যাকেজ অনুযায়ী)।</p>
@@ -79,17 +82,17 @@ fieldset{border:1px solid #dfe3ec;border-radius:14px;margin:18px 0 0;padding:4px
 <p class="note">আপনার পাসওয়ার্ড নিরাপদে সংরক্ষিত হবে, আমরা তা দেখতে পাই না।</p>
 </form>
 <div id="done">
-<h1>ফ্রি ট্রায়াল শুরু হয়েছে</h1>
+<h1 id="doneH">ফ্রি ট্রায়াল শুরু হয়েছে</h1>
 <p id="info"></p>
 <a class="btn" href="#login">লগইন করুন</a>
-<p class="note">ট্রায়াল শেষে বিকাশ বা নগদে টাকা পাঠিয়ে যে নম্বর থেকে পাঠিয়েছেন সেটি দিলে অ্যাডমিন নিশ্চিত করবেন।</p>
+<p class="note" id="doneN">ট্রায়াল শেষে বিকাশ বা নগদে টাকা পাঠিয়ে যে নম্বর থেকে পাঠিয়েছেন সেটি দিলে অ্যাডমিন নিশ্চিত করবেন।</p>
 </div>
 </div>
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { getFirestore, initializeFirestore, doc, setDoc, updateDoc, getDoc, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyCMIM6lc4N7dIOMfesKIkfZnrbYjX3T2IU",
   authDomain: "advocate-diary-bc595.firebaseapp.com",
@@ -100,8 +103,10 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const db = getFirestore(app);
+let db;
+try{ db = initializeFirestore(app, { experimentalForceLongPolling: true }); }catch(e){ db = getFirestore(app); }
 const MAILHOST = '@advdiarybd.com';
+getDoc(doc(db,'public','settings')).then(function(s){if(!s.exists())return;var x=s.data(),b=String(x.bkash||'').replace(/\D/g,''),g=String(x.nagad||'').replace(/\D/g,'');if(/^01[3-9]\d{8}$/.test(b))document.getElementById('pbk').textContent=b;if(/^01[3-9]\d{8}$/.test(g))document.getElementById('png').textContent=g}).catch(function(){});
 function authMsg(c){
  if(c==='auth/email-already-in-use')return 'এই মোবাইল নম্বরে আগেই অ্যাকাউন্ট খোলা আছে। লগইন করুন।';
  if(c==='auth/weak-password')return 'পাসওয়ার্ড আরও শক্ত দিন';
@@ -110,13 +115,17 @@ function authMsg(c){
  return 'অ্যাকাউন্ট খোলা যায়নি। আবার চেষ্টা করুন';
 }
 function $(i){return document.getElementById(i)}
+function withTimeout(p,ms){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej({code:'app/timeout'})},ms)})])}
 function en(s){return s.replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d)})}
 $('f').addEventListener('input',function(e){e.target.classList.remove('bad');$('err').textContent=''});
-var pk=new URLSearchParams(location.search).get('p'),N={basic:1,standard:2,chamber:5},extra=0;
+var pk=new URLSearchParams(location.search).get('p'),N={basic:1,standard:2,chamber:4},extra=0;
 function start(k){
  pk=k;$('ch').style.display='none';$('f').style.display='';
- $('mu').disabled=N[k]<2;$('mu').style.display=N[k]<2?'none':'';
- $('add').style.display=N[k]>2?'':'none';
+ $('h1r').textContent=k==='basic'?'ফ্রি অ্যাকাউন্ট খুলুন':'অ্যাকাউন্ট খুলুন';
+ $('subr').textContent=k==='basic'?'প্রথম ১ মাস সম্পূর্ণ ফ্রি। এখন কোনো টাকা লাগবে না।':'এই প্যাকেজে ফ্রি ট্রায়াল নেই। অ্যাকাউন্ট খোলার পর লগইন করে প্যাকেজের টাকা পাঠালে অ্যাডমিন নিশ্চিত করার পর চালু হবে।';
+ var paid=k!=='basic',PM={standard:['৫০০ টাকা','৫,০০০ টাকা'],chamber:['৭০০ টাকা','৭,০০০ টাকা']};
+ $('payinfo').hidden=!paid;$('pf').hidden=!paid;if(paid){$('pm1').textContent=PM[k][0];$('py1').textContent=PM[k][1]}
+ $('mu').disabled=true;$('mu').style.display='none';$('add').style.display='none';$('more').style.display='none';
 }
 if(N.hasOwnProperty(pk))start(pk);else{$('f').style.display='none';$('ch').style.display='block'}
 [].forEach.call(document.querySelectorAll('[data-p]'),function(b){b.onclick=function(){start(b.getAttribute('data-p'))}});
@@ -149,31 +158,47 @@ $('f').addEventListener('submit',async function(e){
    if(val(x+'e')&&!/^\S+@\S+\.\S+$/.test(val(x+'e')))bad.push([x+'e','সদস্যের সঠিক ইমেইল দিন']);
   }
  }
+ if(pk!=='basic'&&!/^01[3-9]\d{8}$/.test(en($('psd').value.trim())))bad.push(['psd','যে নম্বর থেকে টাকা পাঠিয়েছেন সেই ১১ সংখ্যার নম্বর দিন']);
  if($('pw').value.length<6)bad.push(['pw','পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন']);
  else if($('pw').value!==$('pw2').value)bad.push(['pw2','দুটি পাসওয়ার্ড মেলেনি']);
  bad.forEach(function(b){$(b[0]).classList.add('bad')});
  $('err').textContent=bad.length?bad[0][1]:'';
  if(bad.length){$(bad[0][0]).focus();return}
- var btn=$('f').querySelector('button[type=submit]');btn.disabled=true;$('err').textContent='অপেক্ষা করুন...';
- var cred=null;
+ var btn=$('f').querySelector('button[type=submit]');btn.disabled=true;$('err').textContent='অপেক্ষা করুন... (কয়েক সেকেন্ড লাগতে পারে)';
+ var cred=null,fresh=false;$('err').textContent='অ্যাকাউন্ট তৈরি হচ্ছে... (কয়েক সেকেন্ড লাগতে পারে)';
  try{
-  var mob=en(val('mo'));
-  cred=await createUserWithEmailAndPassword(auth,mob+MAILHOST,$('pw').value);
+  var mob=en(val('mo')),mail=mob+MAILHOST;
+  try{
+   cred=await withTimeout(createUserWithEmailAndPassword(auth,mail,$('pw').value),25000);fresh=true;
+  }catch(e1){
+   if(!(e1&&e1.code==='auth/email-already-in-use'))throw e1;
+   try{cred=await withTimeout(signInWithEmailAndPassword(auth,mail,$('pw').value),25000)}catch(e2){throw e1}
+   var old=await withTimeout(getDoc(doc(db,'users',cred.user.uid)),20000);
+   if(old.exists()){try{await signOut(auth)}catch(x){}throw e1}
+  }
   var mem=[];
   if(!$('mu').disabled&&(val('mn')||val('mm')||val('mw')||val('me')))mem.push({role:'muhuri',name:val('mn'),mobile:en(val('mm')),whatsapp:en(val('mw')),email:val('me')});
   for(var j=1;j<=extra;j++){var y='x'+j;if(val(y+'n')||val(y+'m')||val(y+'w')||val(y+'e'))mem.push({role:'member',name:val(y+'n'),mobile:en(val(y+'m')),whatsapp:en(val(y+'w')),email:val(y+'e')})}
-  var end=new Date(Date.now()+30*86400000);
-  await setDoc(doc(db,'users',cred.user.uid),{
+  $('err').textContent='তথ্য সংরক্ষণ হচ্ছে...';
+  var end=pk==='basic'?new Date(Date.now()+30*86400000):new Date();
+  await withTimeout(setDoc(doc(db,'users',cred.user.uid),{
    name:val('nm'),mobile:mob,whatsapp:en(val('wa')),email:val('em'),district:val('ds'),court:val('ct'),
    package:pk,role:'lawyer',status:'trial',members:mem,
    createdAt:serverTimestamp(),trialEnds:Timestamp.fromDate(end)
-  });
+  }),25000);
   $('err').textContent='';
-  $('info').textContent=val('nm')+', আপনার ১ মাসের ফ্রি ব্যবহার শুরু হলো।';
+  if(pk==='basic'){$('info').textContent=val('nm')+', আপনার ১ মাসের ফ্রি ব্যবহার শুরু হলো।'}
+  else{
+   var pOk=true;
+   try{await withTimeout(updateDoc(doc(db,'users',cred.user.uid),{status:'pending',payment:{method:$('pmt').value,sender:en($('psd').value.trim()),pkg:pk,per:$('pper').value,at:serverTimestamp()}}),25000)}catch(pe){pOk=false}
+   if(pOk){$('doneH').textContent='অ্যাকাউন্ট খোলা ও পেমেন্টের তথ্য জমা হয়েছে';$('info').textContent=val('nm')+', অ্যাডমিন টাকা মিলিয়ে নিলে আপনার প্যাকেজ চালু হবে। এর মধ্যে লগইন করে দেখতে পারেন।';$('doneN').textContent='প্যাকেজ চালু হতে সাধারণত কিছু সময় লাগে। দেরি হলে হোয়াটসঅ্যাপে জানান।'}
+   else{$('doneH').textContent='অ্যাকাউন্ট খোলা হয়েছে';$('info').textContent=val('nm')+', পেমেন্টের তথ্য জমা হয়নি। লগইন করে প্যাকেজ পাতা থেকে টাকা পাঠানোর নম্বর জমা দিন।';$('doneN').textContent='বিকাশ বা নগদে টাকা পাঠিয়ে যে নম্বর থেকে পাঠিয়েছেন সেটি লগইনের পর প্যাকেজ পাতায় দিন।'}
+  }
   $('f').style.display='none';$('done').style.display='block';document.querySelector('.tabs').hidden=true;
  }catch(err){
-  if(cred&&cred.user){try{await cred.user.delete()}catch(x){}}
-  $('err').textContent=(err&&err.code&&err.code.indexOf('auth/')===0)?authMsg(err.code):'তথ্য সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।';
+  var c=(err&&err.code)||'';
+  if(fresh&&c!=='app/timeout'&&cred&&cred.user){try{await cred.user.delete()}catch(x){}}
+  $('err').textContent=c==='app/timeout'?'সংযোগ ধীর হওয়ায় নিশ্চিত হওয়া যায়নি। একই তথ্য দিয়ে আবার "অ্যাকাউন্ট খুলুন" চাপুন, অথবা লগইন করে দেখুন।':(c.indexOf('auth/')===0)?authMsg(c):'তথ্য সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন। (কোড: '+(c||'অজানা')+')';
  }
  btn.disabled=false;
 });
