@@ -37,8 +37,8 @@ fieldset{border:1px solid #dfe3ec;border-radius:14px;margin:18px 0 0;padding:4px
 <form id="lf" hidden>
 <h1>লগইন করুন</h1>
 <p class="sub">আপনার মোবাইল নম্বর ও পাসওয়ার্ড দিন।</p>
-<label for="lm">মোবাইল নম্বর</label><input id="lm" type="tel" autocomplete="username" required>
-<label for="lp">পাসওয়ার্ড</label><input id="lp" type="password" autocomplete="current-password" required>
+<label for="lm">মোবাইল নম্বর</label><input id="lm" name="mobile_login" type="tel" inputmode="numeric" autocomplete="off" placeholder="01XXXXXXXXX" required>
+<label for="lp">পাসওয়ার্ড</label><input id="lp" name="pass_login" type="password" autocomplete="new-password" required>
 <button type="submit">লগইন</button>
 <p class="note" id="nt" role="status" hidden></p>
 </form>
@@ -59,23 +59,12 @@ fieldset{border:1px solid #dfe3ec;border-radius:14px;margin:18px 0 0;padding:4px
 <div><label for="mo">মোবাইল *</label><input id="mo" type="tel" placeholder="01XXXXXXXXX" autocomplete="tel"></div>
 <div><label for="wa">হোয়াটসঅ্যাপ নম্বর (যদি থাকে)</label><input id="wa" type="tel" placeholder="01XXXXXXXXX"></div>
 <div><label for="em">ইমেইল (যদি থাকে)</label><input id="em" type="email" autocomplete="email"></div>
-<div><label for="ds">জেলা *</label><input id="ds"></div>
-<div><label for="ct">আদালত *</label><input id="ct" placeholder="যেমন: জেলা জজ আদালত"></div>
+<div><label for="ds">জেলা *</label><input id="ds" autocomplete="off"></div>
+<div><label for="ct">আদালত *</label><input id="ct" autocomplete="off" placeholder="যেমন: জেলা জজ আদালত"></div>
 <div><label for="pw">পাসওয়ার্ড * (কমপক্ষে ৬ অক্ষর)</label><input id="pw" type="password" autocomplete="new-password"></div>
 <div><label for="pw2">পাসওয়ার্ড আবার *</label><input id="pw2" type="password" autocomplete="new-password"></div>
 </div>
-<fieldset id="mu">
-<legend>মুহুরির তথ্য (যদি থাকে)</legend>
-<div class="two">
-<div><label for="mn">মুহুরির নাম</label><input id="mn"></div>
-<div><label for="mm">মোবাইল নম্বর</label><input id="mm" type="tel" placeholder="01XXXXXXXXX"></div>
-<div><label for="mw">হোয়াটসঅ্যাপ নম্বর</label><input id="mw" type="tel" placeholder="01XXXXXXXXX"></div>
-<div><label for="me">ইমেইল (যদি থাকে)</label><input id="me" type="email"></div>
-</div>
-</fieldset>
 <fieldset id="pf" hidden><legend>পেমেন্টের তথ্য</legend><div class="two"><div><label for="pper">কত সময়ের জন্য *</label><select id="pper"><option value="m">মাসিক (৩০ দিন)</option><option value="y">বার্ষিক (২ মাস ফ্রি)</option></select></div><div><label for="pmt">কোনটিতে পাঠিয়েছেন *</label><select id="pmt"><option value="bkash">বিকাশ</option><option value="nagad">নগদ</option></select></div><div style="grid-column:1/-1"><label for="psd">যে নম্বর থেকে টাকা পাঠিয়েছেন *</label><input id="psd" type="tel" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" autocomplete="off"></div></div></fieldset>
-<div id="more"></div>
-<button type="button" id="add">+ আরও একজন সদস্য যোগ করুন</button>
 <p class="note">আগামীকালের তালিকা এই নম্বর ও ইমেইলে যাবে (প্যাকেজ অনুযায়ী)।</p>
 <p class="err" id="err" role="alert"></p>
 <button type="submit">অ্যাকাউন্ট খুলুন</button>
@@ -118,46 +107,25 @@ function $(i){return document.getElementById(i)}
 function withTimeout(p,ms){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej({code:'app/timeout'})},ms)})])}
 function en(s){return s.replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d)})}
 $('f').addEventListener('input',function(e){e.target.classList.remove('bad');$('err').textContent=''});
-var pk=new URLSearchParams(location.search).get('p'),N={basic:1,standard:2,chamber:4},extra=0;
+var pk=new URLSearchParams(location.search).get('p'),N={basic:1,standard:2,chamber:4};
 function start(k){
  pk=k;$('ch').style.display='none';$('f').style.display='';
  $('h1r').textContent=k==='basic'?'ফ্রি অ্যাকাউন্ট খুলুন':'অ্যাকাউন্ট খুলুন';
  $('subr').textContent=k==='basic'?'প্রথম ১ মাস সম্পূর্ণ ফ্রি। এখন কোনো টাকা লাগবে না।':'এই প্যাকেজে ফ্রি ট্রায়াল নেই। অ্যাকাউন্ট খোলার পর লগইন করে প্যাকেজের টাকা পাঠালে অ্যাডমিন নিশ্চিত করার পর চালু হবে।';
  var paid=k!=='basic',PM={standard:['৫০০ টাকা','৫,০০০ টাকা'],chamber:['৭০০ টাকা','৭,০০০ টাকা']};
  $('payinfo').hidden=!paid;$('pf').hidden=!paid;if(paid){$('pm1').textContent=PM[k][0];$('py1').textContent=PM[k][1]}
- $('mu').disabled=true;$('mu').style.display='none';$('add').style.display='none';$('more').style.display='none';
 }
 if(N.hasOwnProperty(pk))start(pk);else{$('f').style.display='none';$('ch').style.display='block'}
 [].forEach.call(document.querySelectorAll('[data-p]'),function(b){b.onclick=function(){start(b.getAttribute('data-p'))}});
-$('add').onclick=function(){
- extra++;var i=extra;
- var d=document.createElement('fieldset');
- d.innerHTML='<legend>আরও একজন সদস্য</legend><div class="two">'+
- [['n','নাম','text'],['m','মোবাইল নম্বর','tel'],['w','হোয়াটসঅ্যাপ নম্বর (যদি থাকে)','tel'],['e','ইমেইল (যদি থাকে)','email']].map(function(x){var id='x'+i+x[0];return '<div><label for="'+id+'">'+x[1]+'</label><input id="'+id+'" type="'+x[2]+'"></div>'}).join('')+'</div>';
- $('more').appendChild(d);
- if(extra>=N[pk]-2)$('add').style.display='none';
-};
 $('f').addEventListener('submit',async function(e){
  e.preventDefault();
  var bad=[];
- ['nm','mo','wa','mn','mm','mw','me','em','ds','ct','pw','pw2'].forEach(function(i){$(i).classList.remove('bad')});
+ ['nm','mo','wa','em','ds','ct','pw','pw2'].forEach(function(i){$(i).classList.remove('bad')});
  ['nm','ds','ct'].forEach(function(i){if(!$(i).value.trim())bad.push([i,'তারকা (*) দেওয়া ঘরগুলো পূরণ করুন'])});
  if(!/^01[3-9]\d{8}$/.test(en($('mo').value.trim())))bad.push(['mo','সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন']);
  if($('em').value.trim()&&!/^\S+@\S+\.\S+$/.test($('em').value.trim()))bad.push(['em','সঠিক ইমেইল দিন']);
  var num=function(i){return /^01[3-9]\d{8}$/.test(en($(i).value.trim()))},val=function(i){return $(i).value.trim()};
  if(val('wa')&&!num('wa'))bad.push(['wa','সঠিক হোয়াটসঅ্যাপ নম্বর দিন']);
- if(!$('mu').disabled&&(val('mn')||val('mm')||val('mw')||val('me'))){
-  if(!num('mm'))bad.push(['mm','মুহুরির সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন']);
-  if(val('mw')&&!num('mw'))bad.push(['mw','মুহুরির সঠিক হোয়াটসঅ্যাপ নম্বর দিন']);
-  if(val('me')&&!/^\S+@\S+\.\S+$/.test(val('me')))bad.push(['me','মুহুরির সঠিক ইমেইল দিন']);
- }
- for(var k=1;k<=extra;k++){var x='x'+k;$(x+'m').classList.remove('bad');$(x+'w').classList.remove('bad');$(x+'e').classList.remove('bad');
-  if(val(x+'n')||val(x+'m')||val(x+'w')||val(x+'e')){
-   if(!num(x+'m'))bad.push([x+'m','সদস্যের সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন']);
-   if(val(x+'w')&&!num(x+'w'))bad.push([x+'w','সদস্যের সঠিক হোয়াটসঅ্যাপ নম্বর দিন']);
-   if(val(x+'e')&&!/^\S+@\S+\.\S+$/.test(val(x+'e')))bad.push([x+'e','সদস্যের সঠিক ইমেইল দিন']);
-  }
- }
  if(pk!=='basic'&&!/^01[3-9]\d{8}$/.test(en($('psd').value.trim())))bad.push(['psd','যে নম্বর থেকে টাকা পাঠিয়েছেন সেই ১১ সংখ্যার নম্বর দিন']);
  if($('pw').value.length<6)bad.push(['pw','পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন']);
  else if($('pw').value!==$('pw2').value)bad.push(['pw2','দুটি পাসওয়ার্ড মেলেনি']);
@@ -177,8 +145,6 @@ $('f').addEventListener('submit',async function(e){
    if(old.exists()){try{await signOut(auth)}catch(x){}throw e1}
   }
   var mem=[];
-  if(!$('mu').disabled&&(val('mn')||val('mm')||val('mw')||val('me')))mem.push({role:'muhuri',name:val('mn'),mobile:en(val('mm')),whatsapp:en(val('mw')),email:val('me')});
-  for(var j=1;j<=extra;j++){var y='x'+j;if(val(y+'n')||val(y+'m')||val(y+'w')||val(y+'e'))mem.push({role:'member',name:val(y+'n'),mobile:en(val(y+'m')),whatsapp:en(val(y+'w')),email:val(y+'e')})}
   $('err').textContent='তথ্য সংরক্ষণ হচ্ছে...';
   var end=pk==='basic'?new Date(Date.now()+30*86400000):new Date();
   await withTimeout(setDoc(doc(db,'users',cred.user.uid),{
@@ -212,8 +178,16 @@ $('lf').addEventListener('submit',async function(e){
  if(!/^01[3-9]\d{8}$/.test(mob)){n.textContent='সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন';return}
  b.disabled=true;n.textContent='অপেক্ষা করুন...';
  try{
-  var lc=await signInWithEmailAndPassword(auth,mob+MAILHOST,$('lp').value);
+  var lc=null,le=null;
+  for(var k=1;k<=6&&!lc;k++){
+   try{lc=await signInWithEmailAndPassword(auth,mob+(k===1?'':'r'+k)+MAILHOST,$('lp').value)}catch(e3){le=e3;if(e3&&(e3.code==='auth/network-request-failed'||e3.code==='auth/too-many-requests'))break;if(k===1&&e3&&e3.code==='auth/user-not-found')break}
+  }
+  if(!lc)throw le;
   var snap=await getDoc(doc(db,'users',lc.user.uid)),role=snap.exists()?snap.data().role:'';
+  if(!snap.exists()){
+   var st=await getDoc(doc(db,'staff',lc.user.uid));
+   if(!st.exists()){await signOut(auth);n.textContent='আপনার লগইন চালু নেই। যিনি আপনাকে যোগ করেছিলেন সেই উকিলের সঙ্গে যোগাযোগ করুন';b.disabled=false;return}
+  }
   location.href=(role==='owner')?'advdiarybd-admin.html':'advdiarybd-dashboard-grahok.html';
  }catch(err){
   n.textContent=(err&&err.code==='auth/network-request-failed')?'ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন':(err&&err.code==='auth/too-many-requests')?'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন':'মোবাইল নম্বর বা পাসওয়ার্ড ভুল';
@@ -222,5 +196,7 @@ $('lf').addEventListener('submit',async function(e){
 });
 tab(location.hash==='#login');
 </script>
+<script>(function(){var t=false,m=document.getElementById('lm'),p=document.getElementById('lp');['keydown','paste'].forEach(function(ev){[m,p].forEach(function(e){if(e)e.addEventListener(ev,function(){t=true})})});var f=function(){if(t)return;if(m&&m.value)m.value='';if(p&&p.value)p.value=''};f();[200,600,1500,3000].forEach(function(ms){setTimeout(f,ms)});window.addEventListener('pageshow',f)})();</script>
+<script>(function(){var n=document.getElementById('nt');if(!n||!window.MutationObserver)return;var tm=0;new MutationObserver(function(){clearTimeout(tm);var t=(n.textContent||'').trim();if(!t||t.indexOf('অপেক্ষা করুন')===0)return;tm=setTimeout(function(){if((n.textContent||'').trim()===t){n.textContent='';if(n.classList.contains('note'))n.hidden=true}},4000)}).observe(n,{childList:true,characterData:true,subtree:true})})();</script>
 </body>
 </html>

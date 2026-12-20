@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>গ্রাহকের ড্যাশবোর্ড | অ্যাডভোকেট ডায়েরি</title>
-<meta name="claude:search" content="অ্যাডভোকেট ডায়েরির গ্রাহক (আইনজীবী) দিকের ড্যাশবোর্ড। আজ ও আগামীকালের মামলার তালিকা, মামলা, মক্কেল, ক্যালেন্ডার, ফি ও বকেয়া, সেটিংস এবং মামলা খোঁজার সার্চ আছে।">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..700&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap">
@@ -191,6 +191,11 @@ main.fx>:not([hidden]){animation:fi .25s ease}
  #msg{bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:92vw;text-align:center}
 }
 body.locked aside nav a:not([data-v="home"]):not([data-v="pk"]){display:none}
+body.staff aside nav a[data-v="fee"],body.staff aside nav a[data-v="sms"],body.staff aside nav a[data-v="pk"],body.staff aside nav a[data-v="fb"],body.staff aside nav a[data-v="set"],body.staff #payPn,body.staff #fbHome,body.staff #sugHome,body.staff #hfeePn,body.staff #e_fee,body.staff #e_close,body.staff #e_del{display:none!important}
+.pgrp{margin:8px 0;display:flex;gap:8px;flex-wrap:wrap}.pgrp button{width:auto;padding:8px 12px;font-size:14px;background:var(--sf);color:var(--ac);border:1px solid var(--ac)}.ppn{display:none;border:1px dashed var(--ln);border-radius:8px;padding:10px 12px;margin:6px 0}.ppn.on{display:block}.ppn label.pk{display:flex;gap:8px;align-items:center;font-size:15px;margin:6px 0}.ppn label.pk input{width:auto}.slip{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;display:flex;align-items:center;justify-content:center;padding:16px}.slip>div{background:#fff;border-radius:12px;padding:18px;max-width:420px;width:100%}.slip pre{background:var(--bg);padding:10px;border-radius:8px;font-size:16px;white-space:pre-wrap;font-family:inherit}.slip button{margin:6px 6px 0 0;width:auto;padding:8px 14px}
+body.np-clients aside nav a[data-v="clients"],body.np-tom aside nav a[data-v="tom"],body.np-cal aside nav a[data-v="cal"],body.np-add aside nav a[data-v="new"],body.np-app aside nav a[data-v="app"]{display:none!important}
+.cxb{background:var(--albg)!important;color:var(--al)!important;border:1px solid var(--al)!important}.cxn{background:var(--albg);color:var(--al);padding:8px 12px;border-radius:8px;margin:6px 0;font-size:14px}fieldset.cxon{opacity:.6}
+.rmv{background:var(--albg)!important;color:var(--al)!important;border:1px solid var(--al)!important}.lgon{padding:8px 12px;border-radius:8px;background:var(--okbg);color:var(--ac);margin:8px 0;font-size:15px}.lgon b{font-weight:700}
 body.locked [data-s~="home"]:not(#payPn),body.locked #sum,body.locked #q{display:none!important}
 #lockBn{display:none;border-left:4px solid var(--al)}body.locked #lockBn{display:block}
 #lockBn h2{color:var(--al)}#lockBn .pkb p{margin:0 0 6px}
@@ -224,10 +229,7 @@ body.locked [data-s~="home"]:not(#payPn),body.locked #sum,body.locked #q{display
 <div class="pn" data-s="home" id="fbHome"><h2>আপনার মতামত দিন</h2><div class="pkb">
 <p><b>এই ওয়েবসাইট ব্যবহার করে কত নম্বর দেবেন?</b></p>
 <div class="fbs sm" id="hbs" role="radiogroup" aria-label="তারা দিন"><button type="button" data-r="1" aria-label="৩-এ ১, খারাপ">★</button><button type="button" data-r="2" aria-label="৩-এ ২, ভালো">★</button><button type="button" data-r="3" aria-label="৩-এ ৩, খুব ভালো">★</button><span class="fbw" id="hbw"></span></div>
-<p><label for="hb_n"><b>আপনার পরামর্শ</b> (আর কী সুবিধা চান বা কী সমস্যা পাচ্ছেন)</label></p>
-<textarea id="hb_n" maxlength="1000"></textarea>
-<p style="margin-top:12px"><button type="button" class="prtb" id="hb_save">মতামত পাঠান</button></p>
-<p style="color:var(--mu);font-size:14px">একবার পাঠালে এই বাক্স আর এখানে থাকবে না, বাঁ পাশের মেনুর "মতামত" পাতায় চলে যাবে। আপনার পরামর্শ শুধু অ্যাডমিন দেখবেন।</p>
+<p style="color:var(--mu);font-size:14px">তারায় চাপলেই আপনার নম্বর জমা হবে।</p>
 </div></div>
 
 <div class="pn" data-s="new"><h2>নতুন মামলা যোগ করুন</h2>
@@ -281,13 +283,19 @@ body.locked [data-s~="home"]:not(#payPn),body.locked #sum,body.locked #q{display
 <div class="g" data-s="home">
 <div>
 <div class="pn"><h2>তারিখ বসানো বাকি <span id="c3"></span></h2><div id="late"></div></div>
-<div class="pn"><h2>ফি ও বকেয়া <a class="mlk" href="#fee">সব হিসাব দেখুন</a></h2><div id="hfee"></div></div>
+<div class="pn" id="hfeePn"><h2>ফি ও বকেয়া <a class="mlk" href="#fee">সব হিসাব দেখুন</a></h2><div id="hfee"></div></div>
 </div>
 <div>
 <div class="pn"><h2 class="calt"><button type="button" id="cprev" aria-label="Previous month">&#8249;</button><b id="calh"></b><button type="button" id="cnext" aria-label="Next month">&#8250;</button></h2><div class="cal" id="cal"></div>
 <div class="leg"><span><i style="background:var(--br)"></i>Today</span><span><i style="box-shadow:inset 0 0 0 2px #d97706"></i>Tomorrow</span><span><i style="background:var(--okbg);border:1px solid var(--ac)"></i>Case date</span></div></div>
 </div>
 </div>
+<div class="pn" data-s="home" id="sugHome"><h2>মতামত ও আপনার পরামর্শ</h2><div class="pkb">
+<p><label for="hb_n">আর কী সুবিধা চান বা কী সমস্যা পাচ্ছেন, লিখে জানান।</label></p>
+<textarea id="hb_n" maxlength="1000"></textarea>
+<p style="margin-top:12px"><button type="button" class="prtb" id="hb_save">পরামর্শ পাঠান</button></p>
+<p style="color:var(--mu);font-size:14px">আপনার পরামর্শ শুধু অ্যাডমিন দেখবেন, সবার সামনে যাবে না।</p>
+</div></div>
 <div class="pn" data-s="set"><h2>আমার প্রোফাইল</h2>
 <div class="add" id="prof">
 <div><label for="p_name">নাম *</label><input id="p_name"></div>
@@ -334,7 +342,7 @@ body.locked [data-s~="home"]:not(#payPn),body.locked #sum,body.locked #q{display
 </div></div>
 <div id="msg" role="status"></div>
 <script>
-var cases=[],LOCKED=false;
+var cases=[],LOCKED=false,STAFF=false,PERM={};
 function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})}
 function dmy(t){return bn(('0'+t.getDate()).slice(-2)+'/'+('0'+(t.getMonth()+1)).slice(-2)+'/'+t.getFullYear())}
 function calcW(d){
@@ -420,6 +428,7 @@ function draw(){
  if(window.drawSend)window.drawSend();
 }
 async function setD(i){
+ if(STAFF&&PERM.date===false){showMsg('এই কাজের অনুমতি আপনাকে দেওয়া হয়নি');return}
  var v=document.getElementById('d'+i).value,m=document.getElementById('msg');
  if(!v){m.textContent='আগে তারিখ বেছে নিন';m.style.display='block';setTimeout(function(){m.style.display='none'},2200);return}
  var p=v.split('-');
@@ -512,6 +521,7 @@ function openEdit(id){
  var x=find(id);if(!x)return;eid=id;
  var m={e_n:x.n,e_ct:x.ct,e_c:x.c,e_v:x.v,e_wk:x.wk,e_d:x.d,e_p:x.p,e_wa:x.wa,e_em:x.em};
  Object.keys(m).forEach(function(k){var e=document.getElementById(k);e.value=m[k]||'';e.classList.remove('bad')});
+ [].forEach.call(document.querySelectorAll('#mo input'),function(i){i.readOnly=STAFF&&i.id!=='e_d'});
  document.getElementById('e_close').textContent=x.w==='done'?'আবার চালু করুন':'মামলা শেষ (নিষ্পত্তি)';
  document.getElementById('moh').textContent=x.n;
  document.getElementById('e_h').innerHTML=(x.hist||[]).slice().reverse().map(function(h){var a=h.at&&h.at.toDate?dmy(h.at.toDate()):'';return '<div>ধার্য তারিখ: <b>'+bn(String(h.d||'').split('-').reverse().join('/'))+'</b>'+(a?' <span style="color:var(--mu)">(বসানো হয়েছে '+a+')</span>':'')+'</div>'}).join('')||'<div>কোনো ইতিহাস নেই</div>';
@@ -526,6 +536,17 @@ document.getElementById('mo').addEventListener('input',function(e){e.target.clas
 document.getElementById('e_save').addEventListener('click',async function(){
  var x=find(eid);if(!x||window._busy)return;
  var g=function(k){return document.getElementById(k).value.trim()};
+ if(STAFF){
+  if(PERM.date===false){showMsg('এই কাজের অনুমতি আপনাকে দেওয়া হয়নি');return}
+  var dv=g('e_d');
+  if(!dv){document.getElementById('e_d').classList.add('bad');showMsg('তারিখ বেছে নিন');return}
+  if(dv===x.d){closeEdit();return}
+  window._busy=true;
+  try{await window.updCase(x.id,{d:dv},true)}catch(err){window._busy=false;showMsg('সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।');return}
+  window._busy=false;
+  x.d=dv;x.pv=dmy(new Date());(x.hist=x.hist||[]).push(hnow(dv));if(x.w!=='done')x.w=calcW(x.d);
+  closeEdit();draw();showMsg('পরের তারিখ বসানো হয়েছে');return;
+ }
  var miss=['e_n','e_ct','e_c','e_v','e_d','e_p'].filter(function(k){var b=!g(k);document.getElementById(k).classList.toggle('bad',b);return b});
  if(miss.length){showMsg('তারকা (*) ও লাল ঘরগুলো পূরণ করুন');return}
  if(!/^01[3-9]\d{8}$/.test(nz(g('e_p')))){document.getElementById('e_p').classList.add('bad');showMsg('সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন');return}
@@ -614,7 +635,9 @@ function greet(){var n=new Date(),h=n.getHours(),g=h<5?'শুভ রাত্�
  return [g+(w?', '+w:''),WD[n.getDay()]+', '+bn(n.getDate())+' '+MB[n.getMonth()]+' '+bn(n.getFullYear())+' · আপনার মামলার তালিকা']}
 function view(first){
  var v=location.hash.slice(1);if(!VT[v])v='home';
- if(LOCKED&&v!=='pk')v='home';
+ if(STAFF&&{fee:1,sms:1,pk:1,fb:1,set:1}[v])v='home';
+ if(STAFF&&{clients:'clients',tom:'tom',cal:'cal',new:'add',app:'app'}[v]&&PERM[{clients:'clients',tom:'tom',cal:'cal',new:'add',app:'app'}[v]]===false)v='home';
+ if(LOCKED&&!(v==='pk'&&!STAFF))v='home';
  [].forEach.call(document.querySelectorAll('[data-s]'),function(e){e.hidden=e.getAttribute('data-s').split(' ').indexOf(v)<0});
  [].forEach.call(document.querySelectorAll('aside [data-v]'),function(a){a.className=a.getAttribute('data-v')===v?'on':''});
  document.getElementById('sum').hidden=v!=='home';
@@ -630,17 +653,18 @@ view(true);
 draw();
 </script>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, collection, addDoc, setDoc, getDocs, updateDoc, deleteDoc, arrayUnion, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-const app = initializeApp({
+const FBCFG = {
   apiKey: "AIzaSyCMIM6lc4N7dIOMfesKIkfZnrbYjX3T2IU",
   authDomain: "advocate-diary-bc595.firebaseapp.com",
   projectId: "advocate-diary-bc595",
   storageBucket: "advocate-diary-bc595.firebasestorage.app",
   messagingSenderId: "117096964025",
   appId: "1:117096964025:web:7019473c9119bf77afa068"
-});
+};
+const app = initializeApp(FBCFG);
 const auth = getAuth(app), db = getFirestore(app);
 const PKN = {basic:'বেসিক প্যাকেজ', standard:'স্ট্যান্ডার্ড প্যাকেজ', chamber:'চেম্বার প্যাকেজ'};
 let uid = null;
@@ -648,7 +672,7 @@ const PRICE = {basic:'৩০০', standard:'৫০০', chamber:'৭০০'};
 const YPRICE = {basic:'৩,০০০', standard:'৫,০০০', chamber:'৭,০০০'};
 let selPer = 'm';
 function amt(k, per){ return (per === 'y' ? YPRICE[k] : PRICE[k]) + ' টাকা' + (per === 'y' ? ' (বছরের)' : ' (মাসের)'); }
-const PKD = {basic:'শুধু আপনি · ইমেইলে তালিকা', standard:'আপনি ও মুহুরি · ইমেইলে তালিকা (হোয়াটসঅ্যাপ ও SMS শীঘ্রই)', chamber:'আপনি ও ৩ জন সদস্য · ইমেইলে তালিকা (হোয়াটসঅ্যাপ ও SMS শীঘ্রই)'};
+const PKD = {basic:'শুধু আপনি · ইমেইলে তালিকা', standard:'আপনি ও মুহুরী · ইমেইলে তালিকা (হোয়াটসঅ্যাপ ও SMS শীঘ্রই)', chamber:'আপনি ও ৩ জন সদস্য · ইমেইলে তালিকা (হোয়াটসঅ্যাপ ও SMS শীঘ্রই)'};
 const PKS = {basic:'বেসিক', standard:'স্ট্যান্ডার্ড', chamber:'চেম্বার'};
 const MONTHS = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 let me_ = {}, selPkg = 'basic', PAYN = {bkash:'01842126786', nagad:'01728126786'};
@@ -739,7 +763,8 @@ el('paySend').addEventListener('click', async function(){
 });
 const CH = {email:'ইমেইল', whatsapp:'হোয়াটসঅ্যাপ', sms:'SMS'};
 function allowed(){ return me_.package === 'standard' || me_.package === 'chamber' ? ['email','whatsapp','sms'] : ['email']; }
-function seats(){ return me_.package === 'chamber' ? 3 : me_.package === 'standard' ? 1 : 0; }
+const SLOTS = {standard:[['muhuri','মুহুরী-১']], chamber:[['muhuri','মুহুরী-১'],['muhuri','মুহুরী-২'],['junior','জুনিয়র']]};
+function seats(){ return (SLOTS[me_.package] || []).length; }
 function digits(v){ return String(v||'').replace(/[০-৯]/g, function(d){ return '০১২৩৪৫৬৭৮৯'.indexOf(d); }).replace(/\D/g,''); }
 function intl(v){ const d = digits(v); return /^01\d{9}$/.test(d) ? '88' + d : ''; }
 function esc(v){ return String(v).replace(/[&<>"']/g, function(c){ return '&#' + c.charCodeAt(0) + ';'; }); }
@@ -749,23 +774,47 @@ function people(){
   const m = me_.members || [];
   for(let i = 0; i < seats(); i++){
     const x = m[i] || {};
-    list.push({title: i === 0 ? 'মুহুরি' : 'সদস্য ' + bn(i), name:x.name||'', mobile:x.mobile||'', whatsapp:x.whatsapp||'', email:x.email||'', channels:x.channels||['email','whatsapp']});
+    list.push({title:SLOTS[me_.package][i][1], role:SLOTS[me_.package][i][0], name:x.name||'', mobile:x.mobile||'', whatsapp:x.whatsapp||'', email:x.email||'', channels:x.channels||['email','whatsapp'], login:!!x.login, uid:x.uid||'', perm:x.perm||{}});
   }
   return list;
 }
+let CX = {};
+const PERMS = {clients:'মক্কেলের তালিকা দেখা', tom:'আগামীকালের তালিকা দেখা', cal:'ক্যালেন্ডার দেখা', date:'মামলার পরের তারিখ বসানো', add:'নতুন মামলা যোগ করা', app:'দরখাস্ত লেখা ও প্রিন্ট'};
+function readPerm(i){ const o = {}; Object.keys(PERMS).forEach(function(k){ const e = el('s'+i+'p'+k); o[k] = e ? e.checked : true; }); return o; }
+function showSlip(name, mob, pw){
+  const txt = 'অ্যাডভোকেট ডায়েরি লগইন\nনাম: ' + name + '\nমোবাইল: ' + mob + '\nপাসওয়ার্ড: ' + pw;
+  const d = document.createElement('div'); d.className = 'slip';
+  d.innerHTML = '<div><h3 style="margin:0 0 8px">পাসওয়ার্ড লিখে রাখুন</h3><p style="margin:0 0 8px">এই পাসওয়ার্ড আর দেখা যাবে না। এখনই কপি করে সহকারীকে দিন বা লিখে রাখুন।</p><pre>' + esc(txt) + '</pre><button type="button" id="slc">কপি করুন</button><button type="button" id="slx">বন্ধ করুন</button></div>';
+  document.body.appendChild(d);
+  d.querySelector('#slc').onclick = function(){ try{ navigator.clipboard.writeText(txt).then(function(){ showMsg('কপি হয়েছে'); }); }catch(e){ showMsg('কপি করা যায়নি, হাতে লিখে রাখুন'); } };
+  d.querySelector('#slx').onclick = function(){ d.remove(); };
+}
 function fillSet(){
+  CX = {};
   const ok = allowed();
   el('people').innerHTML = people().map(function(p, i){
-    const f = function(k, label, type){ return '<div><label for="s'+i+k+'">'+label+'</label><input type="'+type+'" id="s'+i+k+'" value="'+esc(p[k])+'"></div>'; };
+    const f = function(k, label, type){ return '<div><label for="s'+i+k+'">'+label+'</label><input type="'+type+'" id="s'+i+k+'" value="'+esc(p[k])+'"'+(i && p.login && k === 'mobile' ? ' readonly' : '')+'></div>'; };
     let h = '<fieldset><legend>' + p.title + '</legend><div class="fl">';
     if(i) h += f('name','নাম','text');
-    h += f('mobile', i ? 'মোবাইল (SMS যাবে)' : 'যে নম্বরে SMS যাবে','tel') + f('whatsapp','যে নম্বরে হোয়াটসঅ্যাপ যাবে','tel') + f('email','ইমেইল','email') + '</div><div class="ch">';
+    h += f('mobile', i ? (p.login ? 'মোবাইল (লগইনের নাম, বদলানো যায় না)' : 'মোবাইল (লগইনের নাম ও SMS যাবে)') : 'যে নম্বরে SMS যাবে','tel') + f('whatsapp','যে নম্বরে হোয়াটসঅ্যাপ যাবে','tel') + f('email','ইমেইল','email');
+    h += '</div>';
+    if(i){
+      const pm = p.perm || {};
+      h += '<div class="pgrp"><button type="button" data-pm="'+i+'">কাজের অনুমতি নির্ধারণ করুন</button>' + '<button type="button" data-pw="'+i+'">পাসওয়ার্ড নির্ধারণ করুন</button><button type="button" data-cx="'+i+'" class="cxb">বাতিল করুন</button></div><div class="cxn" id="s'+i+'cxn" hidden>এঁকে বাতিল করা হলো। নিচে "সেটিংস সংরক্ষণ করুন" চাপলে এঁর লগইন বন্ধ হবে ও ঘর খালি হবে। এরপর নতুন কাউকে যোগ করতে পারবেন।</div>';
+      h += '<div class="ppn" id="s'+i+'pm"><b>এঁকে এই কাজগুলো করতে দিন:</b>';
+      Object.keys(PERMS).forEach(function(k){ h += '<label class="pk"><input type="checkbox" id="s'+i+'p'+k+'"'+(pm[k] === false ? '' : ' checked')+'> '+PERMS[k]+'</label>'; });
+      h += '<small>মামলা দেখার অনুমতি সবার থাকে। ফি ও বকেয়া সহকারী কখনো দেখবেন না।</small>' + (p.login ? '<button type="button" data-ps="'+i+'">অনুমতি সংরক্ষণ করুন</button>' : '<small>নিচে "সেটিংস সংরক্ষণ করুন" চাপলে এগুলো সংরক্ষিত হবে।</small>') + '</div>';
+      if(p.login) h += '<div class="ppn" id="s'+i+'pwp"><small>এঁর লগইন চালু আছে। পাসওয়ার্ড বদলাতে হলে আগে "বাতিল করুন" চেপে সংরক্ষণ করুন, তারপর নতুন পাসওয়ার্ড দিয়ে আবার যোগ করুন।</small></div>';
+      else h += '<div class="ppn" id="s'+i+'pwp"><label for="s'+i+'pw">'+p.title+' লগইন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input type="password" id="s'+i+'pw" autocomplete="new-password" placeholder="এখানে পাসওয়ার্ড লিখুন"><small>সংরক্ষণের পর পাসওয়ার্ডটি একবার পর্দায় দেখাব, তখনই কপি করে বা লিখে রাখুন। পরে আর দেখা যাবে না। পাসওয়ার্ড না দিলে লগইন খুলবে না, শুধু নাম ও নম্বর থাকবে।</small></div>';
+    }
+    if(i && p.login) h += '<div class="lgon"><b>✓ লগইন চালু।</b> এই মোবাইল নম্বর ও নিজের পাসওয়ার্ড দিয়ে তিনি ঢুকবেন।</div>';
+    h += '<div class="ch">';
     Object.keys(CH).forEach(function(c){
       const on = ok.indexOf(c) >= 0, soon = c !== 'email';
       h += '<label><input type="checkbox" id="s'+i+'c'+c+'"'+(on && p.channels.indexOf(c) >= 0 ? ' checked' : '')+(on ? '' : ' disabled')+'> '+CH[c]+(soon ? ' <small>' + (on ? '(শীঘ্রই চালু হবে)' : '(স্ট্যান্ডার্ড বা চেম্বার প্যাকেজে)') + '</small>' : '')+'</label>';
     });
     return h + '</div></fieldset>';
-  }).join('') + (seats() === 0 ? '<p class="lk2">মুহুরির নম্বর বসানোর ঘর স্ট্যান্ডার্ড ও চেম্বার প্যাকেজে খুলবে। চেম্বার প্যাকেজে আরও ৩ জন সদস্যের ঘর পাবেন।</p>' : (seats() === 1 ? '<p class="lk2">আরও ৩ জন সদস্যের নম্বর বসানোর ঘর চেম্বার প্যাকেজে খুলবে।</p>' : ''));
+  }).join('') + (seats() === 0 ? '<p class="lk2">মুহুরীর ঘর স্ট্যান্ডার্ড প্যাকেজে এবং জুনিয়র ও মুহুরীর ঘর চেম্বার প্যাকেজে খুলবে।</p>' : (seats() === 1 ? '<p class="lk2">জুনিয়র ও আরও একজন মুহুরীর ঘর চেম্বার প্যাকেজে খুলবে।</p>' : ''));
   el('hr').value = String((me_.notify && me_.notify.hour) || 19);
   el('p_name').value = me_.name || ''; el('p_mob').value = me_.mobile || ''; el('p_court').value = me_.court || ''; el('p_dist').value = me_.district || ''; el('p_wa').value = me_.whatsapp || '';
 }
@@ -782,10 +831,59 @@ function listText(){
   return out;
 }
 window.drawSend = function(){};
+async function makeLogin(mob, pw, m, slot){
+  const sec = getApps().filter(function(x){ return x.name === 'sec'; })[0] || initializeApp(FBCFG, 'sec');
+  const sa = getAuth(sec);
+  let cred = null, made = false, lastErr = null;
+  // একই নম্বরে আগে লগইন থাকলে (পুরোনো সহকারী) নতুন পাসওয়ার্ডের জন্য নতুন নামে লগইন খোলা হয়: নম্বর, নম্বরr2, নম্বরr3 ...
+  for(let k = 1; k <= 6 && !cred; k++){
+    const mail = mob + (k === 1 ? '' : 'r' + k) + '@advdiarybd.com';
+    try{
+      cred = await createUserWithEmailAndPassword(sa, mail, pw); made = true;
+    }catch(err){
+      if(err.code === 'auth/email-already-in-use'){
+        try{
+          const c2 = await signInWithEmailAndPassword(sa, mail, pw);
+          const ex0 = await getDoc(doc(db,'staff',c2.user.uid));
+          if(ex0.exists() && ex0.data().boss !== uid){ await signOut(sa).catch(function(){}); throw new Error('এই নম্বরে অন্যের লগইন আছে'); }
+          cred = c2;
+        }catch(e2){ if(e2.message && /[\u0980-\u09FF]/.test(e2.message)) throw e2; lastErr = e2; }
+      } else if(err.code === 'auth/weak-password'){ throw new Error('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন'); }
+      else throw err;
+    }
+  }
+  if(!cred) throw new Error('এই নম্বরে লগইন খোলা গেল না। অন্য একটি পাসওয়ার্ড দিয়ে চেষ্টা করুন');
+  const suid = cred.user.uid;
+  try{
+    const ex = await getDoc(doc(db,'staff',suid));
+    if(ex.exists()){
+      if(ex.data().boss !== uid) throw new Error('এই নম্বরে অন্যের লগইন আছে');
+    } else {
+      await setDoc(doc(db,'staff',suid), {boss:uid, role:m.role, slot:slot, name:m.name, mobile:mob, perm:m.perm, createdAt:serverTimestamp()});
+    }
+  }catch(err){
+    if(made){ try{ await cred.user.delete(); }catch(e){} }
+    await signOut(sa).catch(function(){});
+    if(err.code === 'permission-denied') throw new Error('এই নম্বরে উকিলের অ্যাকাউন্ট বা অন্যের লগইন আছে');
+    throw err;
+  }
+  await signOut(sa).catch(function(){});
+  return suid;
+}
 el('saveSet').addEventListener('click', async function(){
-  const list = people(), members = [];
+  if(LOCKED){ showMsg('অ্যাকাউন্ট তালাবদ্ধ'); return; }
+  const list = people(), members = [], todo = [], permTodo = [];
+  const cxIdx = Object.keys(CX).filter(function(k){ return CX[k]; }).map(Number);
+  for(const i of cxIdx){
+    const m0 = (me_.members || [])[i-1];
+    if(m0 && m0.uid){
+      try{ await deleteDoc(doc(db,'staff',m0.uid)); }
+      catch(err){ showMsg('বাতিল করা যায়নি। আবার চেষ্টা করুন।'); return; }
+    }
+  }
   let own = [], email = '', ownSms = '', ownWa = '';
   for(let i = 0; i < list.length; i++){
+    if(i > 0 && CX[i]){ members.push({role:list[i].role, name:'', mobile:'', whatsapp:'', email:'', channels:['email','whatsapp']}); continue; }
     const val = function(k){ const e = el('s'+i+k); return e ? e.value.trim() : ''; };
     const channels = allowed().filter(function(c){ return el('s'+i+'c'+c).checked; });
     const mail = val('email');
@@ -793,17 +891,64 @@ el('saveSet').addEventListener('click', async function(){
     const mob = digits(val('mobile')), wa = digits(val('whatsapp'));
     if((mob && !intl(mob)) || (wa && !intl(wa))){ showMsg('সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন'); return; }
     if(i === 0){ own = channels; email = mail; ownSms = mob; ownWa = wa; continue; }
-    members.push({role: i === 1 ? 'muhuri' : 'member', name:val('name'), mobile:mob, whatsapp:wa, email:mail, channels:channels});
+    const p = list[i], pw = el('s'+i+'pw') ? el('s'+i+'pw').value : '';
+    const m = {role:p.role, name:val('name'), mobile:mob, whatsapp:wa, email:mail, channels:channels, perm:readPerm(i)};
+    if(p.login){ m.login = true; m.uid = p.uid; if(JSON.stringify(m.perm) !== JSON.stringify(p.perm)) permTodo.push(m); }
+    else if(pw){
+      if(!m.name){ showMsg(p.title + '-এর নাম লিখুন'); return; }
+      if(!/^01[3-9]\d{8}$/.test(mob)){ showMsg(p.title + '-এর সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন'); return; }
+      if(pw.length < 6){ showMsg(p.title + '-এর পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন'); return; }
+      todo.push({i:i, m:m, pw:pw});
+    }
+    members.push(m);
+  }
+  el('saveSet').disabled = true;
+  let errMsg = '';
+  const slips = [];
+  for(const t of permTodo){ try{ await updateDoc(doc(db,'staff',t.uid), {perm:t.perm}); }catch(err){ errMsg = 'অনুমতি সংরক্ষণ করা যায়নি'; } }
+  for(const t of todo){
+    try{
+      showMsg(list[t.i].title + '-এর লগইন তৈরি হচ্ছে...');
+      const suid = await makeLogin(t.m.mobile, t.pw, t.m, t.i);
+      t.m.login = true; t.m.uid = suid; slips.push([t.m.name, t.m.mobile, t.pw]);
+    }catch(err){ errMsg = err.message && /[\u0980-\u09FF]/.test(err.message) ? err.message : 'লগইন তৈরি করা যায়নি (কোড: ' + (err.code || '?') + ')'; }
   }
   const changes = {email:email, members:members.concat((me_.members||[]).slice(members.length)).slice(0,3), notify:Object.assign({}, me_.notify || {}, {me:own, hour:Number(el('hr').value), sms:ownSms, wa:ownWa})};
-  if(LOCKED){ showMsg('অ্যাকাউন্ট তালাবদ্ধ'); return; }
-  el('saveSet').disabled = true;
   try{
     await updateDoc(doc(db,'users',uid), changes);
     me_ = Object.assign({}, me_, changes);
-    okGo('সেটিংস সফলভাবে সংরক্ষিত হয়েছে');
+    fillSet();
+    if(errMsg) showMsg('বাকি তথ্য সংরক্ষিত হয়েছে, কিন্তু ' + errMsg);
+    else okGo('সেটিংস সফলভাবে সংরক্ষিত হয়েছে');
+    slips.forEach(function(x){ showSlip(x[0], x[1], x[2]); });
   }catch(err){ showMsg('সংরক্ষণ করা যায়নি। Firestore Rules দেখুন।'); }
   el('saveSet').disabled = false;
+});
+el('people').addEventListener('click', async function(e){
+  const t1 = e.target.closest('[data-pm]'), t2 = e.target.closest('[data-pw]'), t3 = e.target.closest('[data-ps]');
+  if(t1){ el('s'+t1.getAttribute('data-pm')+'pm').classList.toggle('on'); return; }
+  if(t2){ el('s'+t2.getAttribute('data-pw')+'pwp').classList.toggle('on'); return; }
+  if(t3){
+    const i = +t3.getAttribute('data-ps'), m = (me_.members || [])[i-1];
+    if(!m || !m.uid) return;
+    const perm = readPerm(i);
+    try{
+      await updateDoc(doc(db,'staff',m.uid), {perm:perm});
+      const ms = (me_.members || []).slice(); ms[i-1] = Object.assign({}, m, {perm:perm});
+      await updateDoc(doc(db,'users',uid), {members:ms});
+      me_ = Object.assign({}, me_, {members:ms}); okGo('অনুমতি সংরক্ষিত হয়েছে');
+    }catch(err){ showMsg('সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।'); }
+    return;
+  }
+  const t4 = e.target.closest('[data-cx]');
+  if(t4){
+    const i = +t4.getAttribute('data-cx'), fs = t4.closest('fieldset');
+    const on = !CX[i]; CX[i] = on;
+    fs.classList.toggle('cxon', on);
+    el('s'+i+'cxn').hidden = !on;
+    t4.textContent = on ? 'বাতিল ফিরিয়ে নিন' : 'বাতিল করুন';
+    [].forEach.call(fs.querySelectorAll('input'), function(x){ x.disabled = on || (/c(email|whatsapp|sms)$/.test(x.id) && allowed().indexOf(x.id.replace(/^s\d+c/,'')) < 0); });
+  }
 });
 el('saveProf').addEventListener('click', async function(){
   const g = function(i){ return el(i).value.trim(); };
@@ -829,20 +974,38 @@ onAuthStateChanged(auth, async function(u){
   if(!u){ toLogin(); return; }
   try{
     const me = await getDoc(doc(db,'users',u.uid));
-    if(!me.exists()){ await signOut(auth); toLogin(); return; }
-    const d = me.data();
-    if(d.role === 'owner'){ location.replace('advdiarybd-admin.html'); return; }
+    let d, sd = null;
+    if(!me.exists()){
+      const ss0 = await getDoc(doc(db,'staff',u.uid));
+      if(!ss0.exists()){ await signOut(auth); toLogin(); return; }
+      sd = ss0.data();
+      const bs = await getDoc(doc(db,'users',sd.boss));
+      if(!bs.exists()){ await signOut(auth); toLogin(); return; }
+      d = bs.data();
+    } else d = me.data();
+    if(!sd && d.role === 'owner'){ location.replace('advdiarybd-admin.html'); return; }
     if(d.role !== 'lawyer'){ await signOut(auth); toLogin(); return; }
-    uid = u.uid;
-    document.getElementById('who').textContent = 'অ্যাড. ' + (d.name || '');
-    document.getElementById('pkg').textContent = PKN[d.package] || '';
-    try{ const st = await getDoc(doc(db,'public','settings')); if(st.exists()){ const x = st.data(); if(/^01\d{9}$/.test(x.bkash||'')) PAYN.bkash = x.bkash; if(/^01\d{9}$/.test(x.nagad||'')) PAYN.nagad = x.nagad; } }catch(e){}
+    if(sd){
+      STAFF = true; window.STAFF = true; uid = sd.boss; PERM = sd.perm || {}; window.PERM = PERM;
+      document.body.classList.add('staff');
+      Object.keys(PERM).forEach(function(k){ if(PERM[k] === false) document.body.classList.add('np-' + k); });
+      const mm = (d.members || []).filter(function(x){ return x && x.uid === u.uid; })[0];
+      document.getElementById('who').textContent = (sd.role === 'junior' ? 'জুনিয়র ' : 'মুহুরী ') + ((mm && mm.name) || sd.name || '');
+      document.getElementById('pkg').textContent = 'অ্যাড. ' + (d.name || '') + '-এর সহকারী';
+      const lb = document.querySelector('#lockBn .pkb');
+      if(lb) lb.innerHTML = '<p><b>উকিলের প্যাকেজ এখন চালু নেই।</b></p><p>আপনার কোনো তথ্য মুছে যায়নি। উকিল প্যাকেজ চালু করলে আবার ঢুকতে পারবেন। উকিলকে জানান।</p>';
+    } else {
+      uid = u.uid;
+      document.getElementById('who').textContent = 'অ্যাড. ' + (d.name || '');
+      document.getElementById('pkg').textContent = PKN[d.package] || '';
+    }
+    if(!STAFF) try{ const st = await getDoc(doc(db,'public','settings')); if(st.exists()){ const x = st.data(); if(/^01\d{9}$/.test(x.bkash||'')) PAYN.bkash = x.bkash; if(/^01\d{9}$/.test(x.nagad||'')) PAYN.nagad = x.nagad; } }catch(e){}
     const tms = function(t){ return t && t.toDate ? t.toDate().getTime() : 0; };
     const until = Math.max(tms(d.paidUntil), tms(d.trialEnds));
     const grace = d.status === 'pending' && d.payment && tms(d.payment.at) && Date.now() - tms(d.payment.at) < 2*86400000;
     window.LOCKED = LOCKED = !(until > Date.now() || grace);
     document.body.classList.toggle('locked', LOCKED);
-    me_ = d; renderPay(d);
+    me_ = d; if(!STAFF) renderPay(d);
     const snap = await getDocs(collection(db,'users',uid,'cases'));
     cases.length = 0;
     snap.forEach(function(s){
@@ -850,12 +1013,12 @@ onAuthStateChanged(auth, async function(u){
       const h = x.history && x.history.length ? x.history[x.history.length-1] : null;
       cases.push({pv: h && h.at && h.at.toDate ? dmy(h.at.toDate()) : '', id:s.id, n:x.n, c:x.c, v:x.v, wk:x.wk, ct:x.ct, p:x.p, d:x.d, en:x.en, wa:x.wa, em:x.em, w:x.closed===true?'done':calcW(x.d), closed:x.closed===true, fee:Number(x.fee)||0, paid:Array.isArray(x.paid)?x.paid:[], hist:Array.isArray(x.history)?x.history:[]});
     });
-    fillSet();
+    if(!STAFF) fillSet();
     try{ const ss = await getDoc(doc(db,'public','sms')); smsOn = ss.exists() && ss.data().enabled === true; }catch(e){ smsOn = false; }
-    drawSms();
+    if(!STAFF) drawSms();
     if(location.hash === '#app') drawApp();
-    try{ const fs = await getDoc(doc(db,'feedback',uid)); if(fs.exists()){ fbRate = Math.min(3, fs.data().rating || 0); el('fb_n').value = el('hb_n').value = fs.data().note || ''; fbDone = true; drawStars(); } }catch(e){}
-    fbUi();
+    if(!STAFF) try{ const fs = await getDoc(doc(db,'feedback',uid)); if(fs.exists()){ fbRate = Math.min(3, fs.data().rating || 0); el('fb_n').value = el('hb_n').value = fs.data().note || ''; fbNote = fs.data().note || ''; fbDone = true; drawStars(); } }catch(e){}
+    if(!STAFF) fbUi();
     draw();
     view(true);
     document.body.style.visibility = 'visible';
@@ -864,23 +1027,43 @@ onAuthStateChanged(auth, async function(u){
     showMsg('তথ্য আনা যায়নি। পাতা রিফ্রেশ করুন।');
   }
 });
-let fbRate = 0, fbDone = false;
+let fbRate = 0, fbDone = false, fbNote = '';
+const FB_DAYS = 5; // অ্যাকাউন্ট খোলার এত দিন পরে তারার প্রশ্ন আসবে (১০ চাইলে এই সংখ্যা বদলান)
+function fbDays(){ const t = me_ && me_.createdAt && me_.createdAt.toDate ? me_.createdAt.toDate().getTime() : 0; return t ? (Date.now() - t) / 86400000 : 999; }
 const FBW = ['', 'খারাপ', 'ভালো', 'খুব ভালো'];
-function fbUi(){ el('fbHome').classList.toggle('fbgone', fbDone); el('mfb').classList.toggle('hid', !fbDone); }
+function fbUi(){
+  const ok = fbDays() >= FB_DAYS;
+  el('fbHome').classList.toggle('fbgone', fbDone || !ok);
+  el('sugHome').classList.toggle('fbgone', !(ok || fbDone));
+  el('mfb').classList.toggle('hid', !fbDone);
+}
 function drawStars(){
   [].forEach.call(document.querySelectorAll('#fbs button, #hbs button'), function(b){ b.className = +b.getAttribute('data-r') <= fbRate ? 'on' : ''; });
   el('fbw').textContent = el('hbw').textContent = FBW[fbRate] || '';
 }
 function pickStar(e){ const b = e.target.closest('[data-r]'); if(!b) return; fbRate = +b.getAttribute('data-r'); drawStars(); }
 el('fbs').addEventListener('click', pickStar);
-el('hbs').addEventListener('click', pickStar);
+async function saveRating(){
+  if(fbRate < 1) return;
+  const bs = el('hbs'); bs.style.pointerEvents = 'none';
+  try{
+    await setDoc(doc(db,'feedback',uid), {name:me_.name||'', district:me_.district||'', rating:fbRate, note:fbNote, at:serverTimestamp()});
+    fbDone = true; fbUi(); drawStars();
+    okGo('ধন্যবাদ, আপনার নম্বর জমা হয়েছে। বদলাতে চাইলে বাঁ পাশের মেনুর "মতামত" পাতায় যান');
+  }catch(err){
+    fbRate = 0; drawStars();
+    showMsg(err && err.code === 'permission-denied' ? 'অনুমতি নেই। Firestore Rules প্রকাশ করা হয়েছে কিনা দেখুন।' : 'জমা হয়নি। আবার চেষ্টা করুন।');
+  }
+  bs.style.pointerEvents = '';
+}
+el('hbs').addEventListener('click', function(e){ if(!e.target.closest('[data-r]')) return; pickStar(e); saveRating(); });
 async function sendFb(noteId, btnId){
   if(fbRate < 1){ showMsg('আগে তারা দিন (১ থেকে ৩)'); return; }
   const note = el(noteId).value.trim().slice(0,1000);
   el(btnId).disabled = true;
   try{
     await setDoc(doc(db,'feedback',uid), {name:me_.name||'', district:me_.district||'', rating:fbRate, note:note, at:serverTimestamp()});
-    el('fb_n').value = el('hb_n').value = note;
+    el('fb_n').value = el('hb_n').value = note; fbNote = note;
     fbDone = true; fbUi();
     okGo('ধন্যবাদ, আপনার মতামত সফলভাবে জমা হয়েছে' + (location.hash === '#home' || !location.hash ? '। এখন থেকে বাঁ পাশের মেনুর "মতামত" পাতায় পাবেন' : ''));
   }catch(err){ showMsg(err && err.code === 'permission-denied' ? 'অনুমতি নেই। Firestore Rules প্রকাশ করা হয়েছে কিনা দেখুন।' : 'জমা হয়নি। আবার চেষ্টা করুন।'); }

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>লগইন করুন | অ্যাডভোকেট ডায়েরি</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:16px;line-height:1.6;color:#14213d;background:linear-gradient(160deg,#070b2e,#141a52);padding:24px 14px}
+.box{width:100%;max-width:400px;background:#fff;border-radius:22px;padding:28px}
+h1{margin:0;font-size:24px}
+.sub{margin:4px 0 8px;color:#56627a}
+label{display:block;font-weight:600;margin:14px 0 5px}
+input{width:100%;font:inherit;color:inherit;background:#f5f6fa;border:1px solid #dfe3ec;border-radius:10px;padding:10px 12px}
+button{width:100%;margin-top:18px;border:0;border-radius:999px;padding:12px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,#d23fc4,#5b5bf0);cursor:pointer}
+#nt{font-size:14px;margin:12px 0 0;text-align:center;color:#c62828;white-space:pre-line;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;line-height:1.7}
+</style>
+</head>
+<body>
+<form class="box" id="lf">
+<h1>লগইন করুন</h1>
+<p class="sub">আপনার মোবাইল নম্বর ও পাসওয়ার্ড দিন।</p>
+<label for="lm">মোবাইল নম্বর</label><input id="lm" name="mobile_login" type="tel" inputmode="numeric" autocomplete="off" placeholder="01XXXXXXXXX" required>
+<label for="lp">পাসওয়ার্ড</label><input id="lp" name="pass_login" type="password" autocomplete="new-password" required>
+<button type="submit">লগইন</button>
+<p id="nt" role="status"></p>
+</form>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const app = initializeApp({
+  apiKey: "AIzaSyCMIM6lc4N7dIOMfesKIkfZnrbYjX3T2IU",
+  authDomain: "advocate-diary-bc595.firebaseapp.com",
+  projectId: "advocate-diary-bc595",
+  storageBucket: "advocate-diary-bc595.firebasestorage.app",
+  messagingSenderId: "117096964025",
+  appId: "1:117096964025:web:7019473c9119bf77afa068"
+});
+const auth = getAuth(app), db = getFirestore(app);
+const $ = function(i){ return document.getElementById(i); };
+const en = function(s){ return s.replace(/[০-৯]/g, function(d){ return '০১২৩৪৫৬৭৮৯'.indexOf(d); }); };
+$('lf').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const b = $('lf').querySelector('button'), n = $('nt'), mob = en($('lm').value.trim());
+  if(!/^01[3-9]\d{8}$/.test(mob)){ n.textContent = 'সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন'; return; }
+  b.disabled = true; n.textContent = 'অপেক্ষা করুন...';
+  try{
+    let c = null, le = null;
+    for(let k = 1; k <= 6 && !c; k++){
+      try{ c = await signInWithEmailAndPassword(auth, mob + (k === 1 ? '' : 'r' + k) + '@advdiarybd.com', $('lp').value); }
+      catch(e3){ le = e3; const cd = (e3 && e3.code) || ''; if(cd === 'auth/network-request-failed' || cd === 'auth/too-many-requests' || cd === 'auth/user-not-found') break; }
+    }
+    if(!c) throw le;
+    const snap = await getDoc(doc(db, 'users', c.user.uid));
+    const role = snap.exists() ? snap.data().role : '';
+    if(role === 'lawyer'){ location.href = 'advdiarybd-dashboard-grahok.html'; return; }
+    if(role === 'owner'){ location.href = 'advdiarybd-admin.html'; return; }
+    if(!snap.exists()){
+      const st = await getDoc(doc(db, 'staff', c.user.uid));
+      if(st.exists()){ location.href = 'advdiarybd-dashboard-grahok.html'; return; }
+      await signOut(auth);
+      n.textContent = 'আপনার লগইন চালু নেই। যিনি আপনাকে যোগ করেছিলেন সেই উকিলের সঙ্গে যোগাযোগ করুন।';
+      b.disabled = false; return;
+    }
+    await signOut(auth);
+    n.textContent = 'এই নম্বরের অ্যাকাউন্টের তথ্য পাওয়া যায়নি।';
+  }catch(err){
+    const code = (err && err.code) || '';
+    n.textContent = (code === 'auth/invalid-credential' || code === 'auth/user-not-found' || code === 'auth/wrong-password') ? 'মোবাইল নম্বর বা পাসওয়ার্ড ভুল' : 'লগইন করা যায়নি।\n' + code;
+  }
+  b.disabled = false;
+});
+</script>
+<script>(function(){var t=false,m=document.getElementById('lm'),p=document.getElementById('lp');['keydown','paste'].forEach(function(ev){[m,p].forEach(function(e){if(e)e.addEventListener(ev,function(){t=true})})});var f=function(){if(t)return;if(m&&m.value)m.value='';if(p&&p.value)p.value=''};f();[200,600,1500,3000].forEach(function(ms){setTimeout(f,ms)});window.addEventListener('pageshow',f)})();</script>
+<script>(function(){var n=document.getElementById('nt');if(!n||!window.MutationObserver)return;var tm=0;new MutationObserver(function(){clearTimeout(tm);var t=(n.textContent||'').trim();if(!t||t.indexOf('অপেক্ষা করুন')===0)return;tm=setTimeout(function(){if((n.textContent||'').trim()===t){n.textContent='';if(n.classList.contains('note'))n.hidden=true}},4000)}).observe(n,{childList:true,characterData:true,subtree:true})})();</script>
+</body>
+</html>
