@@ -29,9 +29,12 @@ fieldset{border:1px solid #dfe3ec;border-radius:14px;margin:18px 0 0;padding:4px
 [hidden]{display:none!important}
 @media (max-width:560px){.two{grid-template-columns:1fr}.box{padding:20px}}
 </style>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#150f45">
+<link rel="apple-touch-icon" href="/icon-192.png">
 </head>
 <body>
-<a class="home" href="advdiarybd.html">← অ্যাডভোকেট ডায়েরি</a>
+<a class="home" href="index.html">← অ্যাডভোকেট ডায়েরি</a>
 <div class="box">
 <div class="tabs"><button type="button" id="tl" class="on" hidden>লগইন করুন</button><button type="button" id="tr" class="on">রেজিস্ট্রেশন করুন</button></div>
 <form id="lf" hidden>
@@ -46,13 +49,13 @@ fieldset{border:1px solid #dfe3ec;border-radius:14px;margin:18px 0 0;padding:4px
 <div id="ch" style="display:none">
 <h1>আগে প্যাকেজ বেছে নিন</h1>
 <button type="button" data-p="basic">বেসিক: ১ জন (৩০০ টাকা/মাস, প্রথম ১ মাস ফ্রি)</button>
-<button type="button" data-p="standard">স্ট্যান্ডার্ড: ২ জন (৫০০ টাকা/মাস)</button>
+<button type="button" data-p="standard">স্ট্যান্ডার্ড: ২ জন (৫০০ টাকা/মাস, প্রথম ১ মাস ফ্রি)</button>
 <button type="button" data-p="chamber">চেম্বার: ৪ জন (৭০০ টাকা/মাস)</button>
-<p class="note">প্রথম ১ মাস ফ্রি শুধু বেসিক প্যাকেজে। স্ট্যান্ডার্ড ও চেম্বারে শুরুতেই প্যাকেজের টাকা পাঠাতে হয়।</p>
+<p class="note">প্রথম ১ মাস ফ্রি বেসিক ও স্ট্যান্ডার্ড প্যাকেজে। চেম্বারে শুরুতেই প্যাকেজের টাকা পাঠাতে হয়।</p>
 </div>
 <form id="f" novalidate>
 <h1 id="h1r">অ্যাকাউন্ট খুলুন</h1>
-<p class="sub" id="subr">বেসিক প্যাকেজে প্রথম ১ মাস সম্পূর্ণ ফ্রি। এখন কোনো টাকা লাগবে না।</p>
+<p class="sub" id="subr">বেসিক ও স্ট্যান্ডার্ড প্যাকেজে প্রথম ১ মাস সম্পূর্ণ ফ্রি। এখন কোনো টাকা লাগবে না।</p>
 <div class="pinfo" id="payinfo" hidden><b>পেমেন্ট করার নিয়ম</b><ol><li>বিকাশ <b id="pbk">01842126786</b> অথবা নগদ <b id="png">01728126786</b> নম্বরে মাসিক <b id="pm1"></b> অথবা বার্ষিক <b id="py1"></b> সেন্ড মানি করুন।</li><li>নিচের ফর্মে আপনার তথ্য ও যে নম্বর থেকে টাকা পাঠিয়েছেন সেটি দিন।</li><li>"অ্যাকাউন্ট খুলুন" চাপুন। অ্যাডমিন টাকা মিলিয়ে নিলে আপনার প্যাকেজ চালু হবে।</li><li>সহকারীদের লগইন পরে ড্যাশবোর্ডের মেনু থেকে যোগ করবেন।</li></ol></div>
 <div class="two">
 <div><label for="nm">আপনার নাম *</label><input id="nm" autocomplete="name"></div>
@@ -101,7 +104,7 @@ function authMsg(c){
  if(c==='auth/weak-password')return 'পাসওয়ার্ড আরও শক্ত দিন';
  if(c==='auth/network-request-failed')return 'ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন';
  if(c==='auth/too-many-requests')return 'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন';
- return 'অ্যাকাউন্ট খোলা যায়নি। আবার চেষ্টা করুন';
+ return 'অ্যাকাউন্ট খোলা যায়নি। আবার চেষ্টা করুন। (কোড: '+(c||'অজানা')+')';
 }
 function $(i){return document.getElementById(i)}
 function withTimeout(p,ms){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej({code:'app/timeout'})},ms)})])}
@@ -110,9 +113,9 @@ $('f').addEventListener('input',function(e){e.target.classList.remove('bad');$('
 var pk=new URLSearchParams(location.search).get('p'),N={basic:1,standard:2,chamber:4};
 function start(k){
  pk=k;$('ch').style.display='none';$('f').style.display='';
- $('h1r').textContent=k==='basic'?'ফ্রি অ্যাকাউন্ট খুলুন':'অ্যাকাউন্ট খুলুন';
- $('subr').textContent=k==='basic'?'প্রথম ১ মাস সম্পূর্ণ ফ্রি। এখন কোনো টাকা লাগবে না।':'এই প্যাকেজে ফ্রি ট্রায়াল নেই। অ্যাকাউন্ট খোলার পর লগইন করে প্যাকেজের টাকা পাঠালে অ্যাডমিন নিশ্চিত করার পর চালু হবে।';
- var paid=k!=='basic',PM={standard:['৫০০ টাকা','৫,০০০ টাকা'],chamber:['৭০০ টাকা','৭,০০০ টাকা']};
+ $('h1r').textContent=k!=='chamber'?'ফ্রি অ্যাকাউন্ট খুলুন':'অ্যাকাউন্ট খুলুন';
+ $('subr').textContent=k!=='chamber'?'প্রথম ১ মাস সম্পূর্ণ ফ্রি। এখন কোনো টাকা লাগবে না।':'এই প্যাকেজে ফ্রি ট্রায়াল নেই। অ্যাকাউন্ট খোলার পর লগইন করে প্যাকেজের টাকা পাঠালে অ্যাডমিন নিশ্চিত করার পর চালু হবে।';
+ var paid=k==='chamber',PM={standard:['৫০০ টাকা','৫,০০০ টাকা'],chamber:['৭০০ টাকা','৭,০০০ টাকা']};
  $('payinfo').hidden=!paid;$('pf').hidden=!paid;if(paid){$('pm1').textContent=PM[k][0];$('py1').textContent=PM[k][1]}
 }
 if(N.hasOwnProperty(pk))start(pk);else{$('f').style.display='none';$('ch').style.display='block'}
@@ -126,7 +129,7 @@ $('f').addEventListener('submit',async function(e){
  if($('em').value.trim()&&!/^\S+@\S+\.\S+$/.test($('em').value.trim()))bad.push(['em','সঠিক ইমেইল দিন']);
  var num=function(i){return /^01[3-9]\d{8}$/.test(en($(i).value.trim()))},val=function(i){return $(i).value.trim()};
  if(val('wa')&&!num('wa'))bad.push(['wa','সঠিক হোয়াটসঅ্যাপ নম্বর দিন']);
- if(pk!=='basic'&&!/^01[3-9]\d{8}$/.test(en($('psd').value.trim())))bad.push(['psd','যে নম্বর থেকে টাকা পাঠিয়েছেন সেই ১১ সংখ্যার নম্বর দিন']);
+ if(pk==='chamber'&&!/^01[3-9]\d{8}$/.test(en($('psd').value.trim())))bad.push(['psd','যে নম্বর থেকে টাকা পাঠিয়েছেন সেই ১১ সংখ্যার নম্বর দিন']);
  if($('pw').value.length<6)bad.push(['pw','পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন']);
  else if($('pw').value!==$('pw2').value)bad.push(['pw2','দুটি পাসওয়ার্ড মেলেনি']);
  bad.forEach(function(b){$(b[0]).classList.add('bad')});
@@ -146,14 +149,14 @@ $('f').addEventListener('submit',async function(e){
   }
   var mem=[];
   $('err').textContent='তথ্য সংরক্ষণ হচ্ছে...';
-  var end=pk==='basic'?new Date(Date.now()+30*86400000):new Date();
+  var end=pk!=='chamber'?new Date(Date.now()+30*86400000):new Date();
   await withTimeout(setDoc(doc(db,'users',cred.user.uid),{
    name:val('nm'),mobile:mob,whatsapp:en(val('wa')),email:val('em'),district:val('ds'),court:val('ct'),
    package:pk,role:'lawyer',status:'trial',members:mem,
    createdAt:serverTimestamp(),trialEnds:Timestamp.fromDate(end)
   }),25000);
   $('err').textContent='';
-  if(pk==='basic'){$('info').textContent=val('nm')+', আপনার ১ মাসের ফ্রি ব্যবহার শুরু হলো।'}
+  if(pk!=='chamber'){$('info').textContent=val('nm')+', আপনার ১ মাসের ফ্রি ব্যবহার শুরু হলো।'}
   else{
    var pOk=true;
    try{await withTimeout(updateDoc(doc(db,'users',cred.user.uid),{status:'pending',payment:{method:$('pmt').value,sender:en($('psd').value.trim()),pkg:pk,per:$('pper').value,at:serverTimestamp()}}),25000)}catch(pe){pOk=false}
@@ -198,5 +201,6 @@ tab(location.hash==='#login');
 </script>
 <script>(function(){var t=false,m=document.getElementById('lm'),p=document.getElementById('lp');['keydown','paste'].forEach(function(ev){[m,p].forEach(function(e){if(e)e.addEventListener(ev,function(){t=true})})});var f=function(){if(t)return;if(m&&m.value)m.value='';if(p&&p.value)p.value=''};f();[200,600,1500,3000].forEach(function(ms){setTimeout(f,ms)});window.addEventListener('pageshow',f)})();</script>
 <script>(function(){var n=document.getElementById('nt');if(!n||!window.MutationObserver)return;var tm=0;new MutationObserver(function(){clearTimeout(tm);var t=(n.textContent||'').trim();if(!t||t.indexOf('অপেক্ষা করুন')===0)return;tm=setTimeout(function(){if((n.textContent||'').trim()===t){n.textContent='';if(n.classList.contains('note'))n.hidden=true}},4000)}).observe(n,{childList:true,characterData:true,subtree:true})})();</script>
+<script src="/eye.js"></script>
 </body>
 </html>

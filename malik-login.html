@@ -62,5 +62,6 @@ $('lf').addEventListener('submit', async function(e){
 </script>
 <script>(function(){var t=false,m=document.getElementById('lm'),p=document.getElementById('lp');['keydown','paste'].forEach(function(ev){[m,p].forEach(function(e){if(e)e.addEventListener(ev,function(){t=true})})});var f=function(){if(t)return;if(m&&m.value)m.value='';if(p&&p.value)p.value=''};f();[200,600,1500,3000].forEach(function(ms){setTimeout(f,ms)});window.addEventListener('pageshow',f)})();</script>
 <script>(function(){var n=document.getElementById('nt');if(!n||!window.MutationObserver)return;var tm=0;new MutationObserver(function(){clearTimeout(tm);var t=(n.textContent||'').trim();if(!t||t.indexOf('অপেক্ষা করুন')===0)return;tm=setTimeout(function(){if((n.textContent||'').trim()===t){n.textContent='';if(n.classList.contains('note'))n.hidden=true}},4000)}).observe(n,{childList:true,characterData:true,subtree:true})})();</script>
+<script src="/eye.js"></script>
 </body>
 </html>

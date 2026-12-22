@@ -200,6 +200,9 @@ body.locked [data-s~="home"]:not(#payPn),body.locked #sum,body.locked #q{display
 #lockBn{display:none;border-left:4px solid var(--al)}body.locked #lockBn{display:block}
 #lockBn h2{color:var(--al)}#lockBn .pkb p{margin:0 0 6px}
 </style>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#150f45">
+<link rel="apple-touch-icon" href="/icon-192.png">
 </head>
 <body style="visibility:hidden">
 <div class="app">
@@ -730,7 +733,7 @@ function renderPay(d){
     }
   } else if(left(d.trialEnds) !== null){
     const l = left(d.trialEnds);
-    if(l < 0 && d.package !== 'basic' && !d.paidUntil){ text = 'আপনার অ্যাকাউন্ট খোলা হয়েছে। প্যাকেজ চালু করতে নিচে টাকা পাঠিয়ে তথ্য দিন।'; warn = true; }
+    if(l < 0 && d.package === 'chamber' && !d.paidUntil){ text = 'আপনার অ্যাকাউন্ট খোলা হয়েছে। প্যাকেজ চালু করতে নিচে টাকা পাঠিয়ে তথ্য দিন।'; warn = true; }
     else if(l < 0){ text = 'ফ্রি ট্রায়াল শেষ হয়েছে। প্যাকেজ দেখে পছন্দ করুন ও পেমেন্ট করুন।'; warn = true; }
     else {
       text = 'ফ্রি ট্রায়াল চলছে, ' + when(d.trialEnds) + ' পর্যন্ত।';
@@ -1222,5 +1225,7 @@ window.saveDate = async function(id, v){
   await updateDoc(doc(db,'users',uid,'cases',id), {d:v, history:arrayUnion({d:v, at:Timestamp.now()})});
 };
 </script>
+<script src="/eye.js"></script>
+<script src="/pwa.js"></script>
 </body>
 </html>
